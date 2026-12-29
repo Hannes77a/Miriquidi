@@ -1,0 +1,206 @@
+{
+ "session_id": "S01",
+ "title": "Die Wächter des Miriquidi",
+ "subtitle": "Session 1: Der stumme Bach",
+ "start_node": "N01",
+ "nodes": {
+  "N01": {
+   "type": "story",
+   "title": "Der stumme Bach",
+   "text": "Am Morgen ist der Bach im Miriquidi verstummt. Die Frösche sitzen im Trockenen, und die alte Eule bittet euch um Hilfe. Flussaufwärts wurde etwas Großes gehört.",
+   "choices": [
+    {
+     "id": "S01_N01_A",
+     "label": "Über die Felswand klettern",
+     "next": "N02"
+    },
+    {
+     "id": "S01_N01_B",
+     "label": "Durch das Dornendickicht gehen",
+     "next": "N03"
+    }
+   ]
+  },
+  "N02": {
+   "type": "challenge",
+   "title": "Die Felswand",
+   "text": "Erst müsst ihr hinauf. Oben heißt es: leise sein und die Spur finden.",
+   "challenge": {
+    "mode": "sequence",
+    "threat_label": "Lose Steine",
+    "round_penalty": "Ein zufälliger Spieler wirft 1 Karte ab.",
+    "stages": [
+     {
+      "skill": "motion",
+      "label": "Bewegung: Klettern",
+      "icon": "🐿️",
+      "target_per_player": 6
+     },
+     {
+      "skill": "sense",
+      "label": "Spürsinn: Spur finden",
+      "icon": "🦔",
+      "target_per_player": 5
+     }
+    ]
+   },
+   "outcomes": [
+    {
+     "id": "S01_N02_WIN",
+     "label": "Der Spur zum Damm folgen",
+     "next": "N04",
+     "requires_success": true
+    },
+    {
+     "id": "S01_N02_BACK",
+     "label": "Umkehren und durch die Dornen gehen",
+     "next": "N03"
+    }
+   ]
+  },
+  "N03": {
+   "type": "challenge",
+   "title": "Das Dornendickicht",
+   "text": "Die Ranken geben nur nach, wenn ihr kräftig zerrt und geschickt hindurchschlüpft. Beides geht gleichzeitig.",
+   "challenge": {
+    "mode": "parallel",
+    "threat_label": "Spitze Dornen",
+    "round_penalty": "Jeder Spieler erleidet 1 Schaden.",
+    "stages": [
+     {
+      "skill": "strength",
+      "label": "Stärke: Ranken zerreißen",
+      "icon": "🦡",
+      "target_per_player": 5
+     },
+     {
+      "skill": "dexterity",
+      "label": "Geschick: Durchschlüpfen",
+      "icon": "🐭",
+      "target_per_player": 5
+     }
+    ]
+   },
+   "outcomes": [
+    {
+     "id": "S01_N03_WIN",
+     "label": "Weiter zum Damm",
+     "next": "N04",
+     "requires_success": true
+    },
+    {
+     "id": "S01_N03_FAIL",
+     "label": "Zerkratzt aufgeben",
+     "next": "E02"
+    }
+   ]
+  },
+  "N04": {
+   "type": "story",
+   "title": "Der Damm",
+   "text": "Ein mürrischer Biber namens Borko hat den Bach aufgestaut. Er will einen eigenen See und niemanden fragen.",
+   "choices": [
+    {
+     "id": "S01_N04_A",
+     "label": "Mit Borko verhandeln",
+     "next": "N05"
+    },
+    {
+     "id": "S01_N04_B",
+     "label": "Den Damm einreißen",
+     "next": "N06"
+    }
+   ]
+  },
+  "N05": {
+   "type": "challenge",
+   "title": "Borkos Bedingungen",
+   "text": "Borko hört nur zu, wenn ihr ihn wirklich überzeugt.",
+   "challenge": {
+    "mode": "sequence",
+    "threat_label": "Borkos Geduld",
+    "round_penalty": "Alle wählen: 1 Karte abwerfen.",
+    "stages": [
+     {
+      "skill": "charisma",
+      "label": "Charisma: Überzeugen",
+      "icon": "🦊",
+      "target_per_player": 8
+     }
+    ]
+   },
+   "outcomes": [
+    {
+     "id": "S01_N05_WIN",
+     "label": "Frieden schließen",
+     "next": "E01",
+     "requires_success": true
+    },
+    {
+     "id": "S01_N05_FIGHT",
+     "label": "Genug geredet: an den Damm",
+     "next": "N06"
+    }
+   ]
+  },
+  "N06": {
+   "type": "challenge",
+   "title": "Sturm auf den Damm",
+   "text": "Borko verteidigt sein Bauwerk mit Schwanzschlägen.",
+   "challenge": {
+    "mode": "parallel",
+    "threat_label": "Schwanzschlag",
+    "round_penalty": "Borko greift an: 2 Schaden, Block möglich.",
+    "stages": [
+     {
+      "skill": "strength",
+      "label": "Stärke: Damm brechen",
+      "icon": "🦡",
+      "target_per_player": 9
+     },
+     {
+      "skill": "finesse",
+      "label": "Finesse: Borko ablenken",
+      "icon": "🦝",
+      "target_per_player": 4
+     }
+    ]
+   },
+   "outcomes": [
+    {
+     "id": "S01_N06_WIN",
+     "label": "Das Wasser befreien",
+     "next": "E01",
+     "requires_success": true
+    },
+    {
+     "id": "S01_N06_FAIL",
+     "label": "Rückzug",
+     "next": "E02"
+    }
+   ]
+  },
+  "E01": {
+   "type": "ending",
+   "title": "Der Bach singt wieder",
+   "text": "Das Wasser fließt, die Frösche quaken. Der Wald wird sich an euren Einsatz erinnern.",
+   "choices": [
+    {
+     "id": "S01_E01_END",
+     "label": "Session beenden und Log speichern"
+    }
+   ]
+  },
+  "E02": {
+   "type": "ending",
+   "title": "Noch ist es still",
+   "text": "Erschöpft kehrt ihr um. Der Bach bleibt trocken, doch ihr gebt den Wald nicht auf.",
+   "choices": [
+    {
+     "id": "S01_E02_END",
+     "label": "Session beenden und Log speichern"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Die Wächter des Miriquidi – Companion WebApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1 id="app-title">Die Wächter des Miriquidi</h1>
+        <p class="subtitle" id="session-subtitle"></p>
+      </div>
+      <div class="controls">
+        <label class="control-pill">Spieler:
+          <select id="player-count"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+        </label>
+        <button id="btn-menu" class="btn btn-ghost" type="button">☰ Menü</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card story-card">
+        <div class="node-header">
+          <span class="badge" id="node-badge">Story</span>
+          <span class="node-id" id="node-id-label">S01 · N01</span>
+        </div>
+
+        <div class="media-box" id="media-box" hidden>
+          <img id="node-image" alt="Szenenbild" />
+        </div>
+
+        <h2 id="node-title">Lade Session …</h2>
+        <p class="story-text" id="node-text"></p>
+
+        <div class="audio-bar">
+          <audio id="node-audio" controls hidden></audio>
+          <button id="btn-tts" class="btn btn-secondary" type="button">
+            🔊 Vorlesen (Browser-TTS)
+          </button>
+          <button id="btn-tts-stop" class="btn btn-ghost" type="button">
+            Stop
+          </button>
+        </div>
+
+        <div id="challenge-panel" class="challenge-panel" hidden>
+          <div class="challenge-head">
+            <strong>Runde <span id="ch-round">1</span></strong>
+            <span class="muted" id="ch-threat-label"></span>
+          </div>
+          <div id="barometers" class="barometers"></div>
+          <p id="ch-message" class="ch-message" aria-live="polite"></p>
+          <div class="progress-actions">
+            <button id="btn-next-round" class="btn btn-secondary btn-sm" type="button">Runde beenden</button>
+            <button id="btn-undo" class="btn btn-ghost btn-sm" type="button">Letzten Eintrag zurücknehmen</button>
+          </div>
+          <div class="dice-helper">
+            <button id="btn-roll-dice" class="btn btn-secondary btn-sm" type="button">🎲 6 Würfel würfeln</button>
+            <div id="dice-results" class="dice-results"></div>
+          </div>
+        </div>
+
+        <div id="reward-panel" class="reward-panel" hidden>
+          <h3>Neue Belohnungskarten</h3>
+          <div id="reward-list" class="reward-list"></div>
+        </div>
+
+        <div id="choices-container" class="choices"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="menu" class="card menu">
+    <div class="menu-head">
+      <h3>Menü</h3>
+      <form method="dialog"><button class="btn btn-ghost btn-sm">Schließen</button></form>
+    </div>
+    <label class="btn btn-secondary full">JSON laden
+      <input type="file" id="session-upload" accept=".json" hidden />
+    </label>
+    <button id="btn-reset" class="btn btn-secondary full" type="button">Neustart</button>
+    <h4>Entscheidungs-Log</h4>
+    <ul id="decision-log" class="log-list"></ul>
+    <button id="btn-download-log" class="btn btn-primary full" type="button">Log herunterladen</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

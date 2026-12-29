@@ -1,0 +1,16 @@
+{
+ "S01_N01_A": "Der stumme Bach: Über die Felswand klettern",
+ "S01_N01_B": "Der stumme Bach: Durch das Dornendickicht gehen",
+ "S01_N02_WIN": "Die Felswand: Der Spur zum Damm folgen",
+ "S01_N02_BACK": "Die Felswand: Umkehren und durch die Dornen gehen",
+ "S01_N03_WIN": "Das Dornendickicht: Weiter zum Damm",
+ "S01_N03_FAIL": "Das Dornendickicht: Zerkratzt aufgeben",
+ "S01_N04_A": "Der Damm: Mit Borko verhandeln",
+ "S01_N04_B": "Der Damm: Den Damm einreißen",
+ "S01_N05_WIN": "Borkos Bedingungen: Frieden schließen",
+ "S01_N05_FIGHT": "Borkos Bedingungen: Genug geredet: an den Damm",
+ "S01_N06_WIN": "Sturm auf den Damm: Das Wasser befreien",
+ "S01_N06_FAIL": "Sturm auf den Damm: Rückzug",
+ "S01_E01_END": "Der Bach singt wieder: Session beenden und Log speichern",
+ "S01_E02_END": "Noch ist es still: Session beenden und Log speichern"
+}
