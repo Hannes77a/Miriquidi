@@ -6,13 +6,11 @@ const state = {
   progress: [],
   history: [],
   challengeRound: 1,
-  textLang: "de",
-  audioLang: "en"
+  textLang: "de"
 };
 
 try {
   state.textLang = localStorage.getItem("miriquidi-text-lang") || "de";
-  state.audioLang = localStorage.getItem("miriquidi-audio-lang") || "en";
 } catch {}
 
 const el = {
@@ -27,9 +25,6 @@ const el = {
   nodeImage: document.getElementById("node-image"),
   nodeTitle: document.getElementById("node-title"),
   nodeText: document.getElementById("node-text"),
-  nodeAudio: document.getElementById("node-audio"),
-  btnTts: document.getElementById("btn-tts"),
-  btnTtsStop: document.getElementById("btn-tts-stop"),
   challengePanel: document.getElementById("challenge-panel"),
   chThreat: document.getElementById("ch-threat-label"),
   chRound: document.getElementById("ch-round"),
@@ -40,13 +35,17 @@ const el = {
   menu: document.getElementById("menu"),
   btnMenu: document.getElementById("btn-menu"),
   textLang: document.getElementById("text-lang-select"),
-  audioLang: document.getElementById("audio-lang-select"),
-  voice: document.getElementById("voice-select"),
   rewardPanel: document.getElementById("reward-panel"),
   rewardList: document.getElementById("reward-list"),
   choices: document.getElementById("choices-container"),
   decisionLog: document.getElementById("decision-log"),
   btnDownloadLog: document.getElementById("btn-download-log")
+};
+
+const pickLang = (obj, base, lang = state.textLang) => {
+  if (!obj) return "";
+  if (lang === "en") return obj[`${base}_en`] || obj[base] || obj[`${base}_de`] || "";
+  return obj[`${base}_de`] || obj[base] || obj[`${base}_en`] || "";
 };
 
 async function loadDefaultSession() {
@@ -66,68 +65,37 @@ function initSession(sessionData) {
   state.session = sessionData;
   state.currentNodeId = sessionData.start_node;
   state.decisions = [];
-  el.title.textContent = sessionData.title || "The Guardians of the Miriquidi";
-  el.subtitle.textContent = sessionData.subtitle || "";
+  updateHeader();
   el.btnDownloadLog.textContent = `decisions_${(sessionData.session_id || "s01").toLowerCase()}.txt herunterladen`;
 
   renderLog();
   renderNode();
 }
 
-function stopSpeech() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+function updateHeader() {
+  if (!state.session) return;
+  el.title.textContent = pickLang(state.session, "title") || "Die Wächter des Miriquidi";
+  el.subtitle.textContent = pickLang(state.session, "subtitle") || "";
 }
 
-const getNodeText = (node, lang = state.textLang) =>
-  (lang === "en" ? node.text_en : node.text_de) || node.text || node.text_de || node.text_en || "";
-
-const getNodeAudio = (node, lang = state.audioLang) =>
-  (lang === "en" ? node.audio_en : node.audio_de) || node.audio || "";
-
-const matchingVoices = (lang = state.audioLang) =>
-  "speechSynthesis" in window
-    ? window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang))
-    : [];
-
-function fillVoices() {
-  let saved = "";
-  try { saved = localStorage.getItem(`miriquidi-voice-${state.audioLang}`) || ""; } catch {}
-  // natürlich klingende Stimmen zuerst
-  const voices = matchingVoices(state.audioLang).sort((a, b) => /natural/i.test(b.name) - /natural/i.test(a.name));
-  el.voice.innerHTML = "";
-  voices.forEach((v) => el.voice.add(new Option(v.name, v.name, false, v.name === saved)));
-  if (!voices.length) el.voice.add(new Option("Standardstimme", ""));
-}
-
-function speakText(text) {
-  stopSpeech();
-  if (!("speechSynthesis" in window)) {
-    alert("Dieser Browser unterstützt keine Vorlesefunktion (SpeechSynthesis).");
-    return;
-  }
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = state.audioLang === "en" ? "en-US" : "de-DE";
-  utter.rate = 0.98;
-  const voice = matchingVoices(state.audioLang).find((v) => v.name === el.voice.value);
-  if (voice) utter.voice = voice;
-  window.speechSynthesis.speak(utter);
-}
-
-function renderNode() {
-  stopSpeech();
+function renderNode(preserveChallenge = false) {
   if (!state.session || !state.currentNodeId) return;
 
   const node = state.session.nodes[state.currentNodeId];
   if (!node) return;
 
+  updateHeader();
   el.nodeId.textContent = `${state.session.session_id} · ${state.currentNodeId}`;
-  el.badge.textContent = node.type === "challenge" ? "Challenge" : node.type === "ending" ? "Finale" : "Story";
+  el.badge.textContent =
+    node.type === "challenge"
+      ? "Challenge"
+      : node.type === "ending"
+        ? state.textLang === "en" ? "Finale" : "Finale"
+        : "Story";
   el.badge.classList.toggle("challenge", node.type === "challenge");
 
-  el.nodeTitle.textContent = node.title;
-  el.nodeText.textContent = getNodeText(node, state.textLang);
+  el.nodeTitle.textContent = pickLang(node, "title");
+  el.nodeText.textContent = pickLang(node, "text");
 
   if (node.image) {
     el.nodeImage.src = node.image;
@@ -136,24 +104,16 @@ function renderNode() {
     el.mediaBox.hidden = true;
   }
 
-  const audioSrc = getNodeAudio(node, state.audioLang);
-  if (audioSrc) {
-    el.nodeAudio.src = audioSrc;
-    el.nodeAudio.hidden = false;
-  } else {
-    el.nodeAudio.hidden = true;
-    el.nodeAudio.removeAttribute("src");
-  }
-  el.btnTts.textContent = `🔊 Vorlesen (${state.audioLang.toUpperCase()} · Browser-TTS)`;
-
   // Challenge UI
   if (node.type === "challenge" && node.challenge) {
-    state.progress = node.challenge.stages.map(() => 0);
-    state.history = [];
-    state.challengeRound = 1;
+    if (!preserveChallenge) {
+      state.progress = node.challenge.stages.map(() => 0);
+      state.history = [];
+      state.challengeRound = 1;
+      el.chMessage.textContent = "";
+    }
     el.challengePanel.hidden = false;
-    el.chMessage.textContent = "";
-    el.chThreat.textContent = node.challenge.threat_label || "";
+    el.chThreat.textContent = pickLang(node.challenge, "threat_label");
     buildBarometers(node.challenge);
   } else {
     el.challengePanel.hidden = true;
@@ -166,7 +126,7 @@ function renderNode() {
       .map(
         (card) => `
         <div class="reward-card">
-          <strong>${card.title}</strong> · <span class="muted">${card.type || ""} (${card.size || "S/M/L"})</span>
+          <strong>${pickLang(card, "title")}</strong> · <span class="muted">${card.type || ""} (${card.size || "S/M/L"})</span>
           <div class="small" style="margin-top:6px;">
             <div>1) ${card.effect_1 || ""}</div>
             <div>2) ${card.effect_2 || ""}</div>
@@ -185,14 +145,14 @@ function renderNode() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn choice-btn";
-    btn.innerHTML = `<span>${opt.label}</span><span class="choice-id">${opt.id}</span>`;
+    btn.innerHTML = `<span>${pickLang(opt, "label")}</span><span class="choice-id">${opt.id}</span>`;
     if (opt.requires_success) btn.dataset.success = "1";
     btn.addEventListener("click", () => {
       state.decisions.push(opt.id);
       renderLog();
       if (opt.next) {
         state.currentNodeId = opt.next;
-        renderNode();
+        renderNode(false);
       } else {
         downloadLog();
       }
@@ -200,12 +160,11 @@ function renderNode() {
     el.choices.appendChild(btn);
   });
   if (node.challenge) updateChallengeUI(node.challenge);
-  window.scrollTo(0, 0);
+  if (!preserveChallenge) window.scrollTo(0, 0);
 }
 
 const targetOf = (stage) => stage.target_per_player * state.playerCount;
 const isDone = (challenge, i) => state.progress[i] >= targetOf(challenge.stages[i]);
-// "sequence": Etappen nacheinander, "parallel": alle gleichzeitig offen
 const isLocked = (challenge, i) =>
   challenge.mode !== "parallel" && challenge.stages.slice(0, i).some((_, k) => !isDone(challenge, k));
 
@@ -214,7 +173,8 @@ function buildBarometers(challenge) {
   challenge.stages.forEach((stage, i) => {
     const box = document.createElement("div");
     box.className = "baro";
-    const [skill, action] = stage.label.split(": ");
+    const fullLabel = pickLang(stage, "label");
+    const [skill, action] = fullLabel.split(": ");
     box.innerHTML = `
       <div class="skill">${skill}</div>
       <div class="action">${action ? `(${action})` : ""}</div>
@@ -280,8 +240,15 @@ function updateChallengeUI(challenge) {
   });
   const won = challenge.stages.every((_, i) => isDone(challenge, i));
   el.choices.querySelectorAll("[data-success]").forEach((b) => (b.disabled = !won));
-  if (won) el.chMessage.textContent = "Geschafft! Wählt, wie es weitergeht.";
-  else if (el.chMessage.textContent.startsWith("Geschafft")) el.chMessage.textContent = "";
+  if (won) {
+    el.chMessage.textContent =
+      state.textLang === "en" ? "Success! Choose how to proceed." : "Geschafft! Wählt, wie es weitergeht.";
+  } else if (
+    el.chMessage.textContent.startsWith("Geschafft") ||
+    el.chMessage.textContent.startsWith("Success")
+  ) {
+    el.chMessage.textContent = "";
+  }
   el.btnNextRound.disabled = won;
   el.btnUndo.disabled = state.history.length === 0;
 }
@@ -340,17 +307,14 @@ el.btnReset.addEventListener("click", () => {
   }
 });
 
-el.btnTts.addEventListener("click", () => {
-  const node = state.session?.nodes?.[state.currentNodeId];
-  if (node) speakText(`${node.title}. ${getNodeText(node, state.audioLang)}`);
-});
-
-el.btnTtsStop.addEventListener("click", stopSpeech);
-
 el.btnNextRound.addEventListener("click", () => {
   const challenge = state.session?.nodes?.[state.currentNodeId]?.challenge;
   if (!challenge) return;
-  el.chMessage.textContent = `Ende Runde ${state.challengeRound}: ${challenge.round_penalty || ""}`;
+  const penalty = pickLang(challenge, "round_penalty");
+  el.chMessage.textContent =
+    state.textLang === "en"
+      ? `End of round ${state.challengeRound}: ${penalty}`
+      : `Ende Runde ${state.challengeRound}: ${penalty}`;
   state.challengeRound += 1;
   updateChallengeUI(challenge);
 });
@@ -366,26 +330,10 @@ el.btnUndo.addEventListener("click", () => {
 el.btnDownloadLog.addEventListener("click", downloadLog);
 
 el.textLang.value = state.textLang;
-el.audioLang.value = state.audioLang;
-
 el.textLang.addEventListener("change", () => {
   state.textLang = el.textLang.value;
   try { localStorage.setItem("miriquidi-text-lang", state.textLang); } catch {}
-  renderNode();
+  renderNode(true);
 });
-
-el.audioLang.addEventListener("change", () => {
-  state.audioLang = el.audioLang.value;
-  try { localStorage.setItem("miriquidi-audio-lang", state.audioLang); } catch {}
-  fillVoices();
-  renderNode();
-});
-
-el.voice.addEventListener("change", () => {
-  try { localStorage.setItem(`miriquidi-voice-${state.audioLang}`, el.voice.value); } catch {}
-  speakText(state.audioLang === "en" ? "Welcome to the Miriquidi." : "Willkommen im Miriquidi.");
-});
-if ("speechSynthesis" in window) window.speechSynthesis.addEventListener("voiceschanged", fillVoices);
-fillVoices();
 
 loadDefaultSession();

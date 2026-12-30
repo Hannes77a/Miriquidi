@@ -20,6 +20,12 @@
         <p class="subtitle" id="session-subtitle"></p>
       </div>
       <div class="controls">
+        <label class="control-pill">Sprache:
+          <select id="text-lang-select">
+            <option value="de" selected>DE</option>
+            <option value="en">EN</option>
+          </select>
+        </label>
         <label class="control-pill">Spieler:
           <select id="player-count"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
         </label>
@@ -40,16 +46,6 @@
 
         <h2 id="node-title">Lade Session …</h2>
         <p class="story-text" id="node-text"></p>
-
-        <div class="audio-bar">
-          <audio id="node-audio" controls hidden></audio>
-          <button id="btn-tts" class="btn btn-secondary" type="button">
-            🔊 Vorlesen (Browser-TTS)
-          </button>
-          <button id="btn-tts-stop" class="btn btn-ghost" type="button">
-            Stop
-          </button>
-        </div>
 
         <div id="challenge-panel" class="challenge-panel" hidden>
           <div class="challenge-head">
@@ -81,21 +77,6 @@
       <h3>Menü</h3>
       <form method="dialog"><button class="btn btn-ghost btn-sm">Schließen</button></form>
     </div>
-    <label class="voice-label">Anzeigesprache (Text)
-      <select id="text-lang-select">
-        <option value="de" selected>Deutsch (Standard)</option>
-        <option value="en">English</option>
-      </select>
-    </label>
-    <label class="voice-label">Vorlesesprache (Audio / TTS)
-      <select id="audio-lang-select">
-        <option value="en" selected>English (Standard)</option>
-        <option value="de">Deutsch</option>
-      </select>
-    </label>
-    <label class="voice-label">Erzählstimme (ohne MP3/WAV)
-      <select id="voice-select"></select>
-    </label>
     <label class="btn btn-secondary full">JSON laden
       <input type="file" id="session-upload" accept=".json" hidden />
     </label>
