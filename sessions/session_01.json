@@ -1,206 +1,326 @@
 {
- "session_id": "S01",
- "title": "The Guardians of the Miriquidi",
- "subtitle": "Session 1: Der stumme Bach",
- "start_node": "N01",
- "nodes": {
-  "N01": {
-   "type": "story",
-   "title": "Der stumme Bach",
-   "text": "Am Morgen ist der Bach im Miriquidi verstummt. Die Frösche sitzen im Trockenen, und die alte Eule bittet euch um Hilfe. Flussaufwärts wurde etwas Großes gehört.",
-   "choices": [
-    {
-     "id": "S01_N01_A",
-     "label": "Über die Felswand klettern",
-     "next": "N02"
+  "session_id": "S01",
+  "title": "Die Wächter des Miriquidi",
+  "subtitle": "Session 1: Schatten am Alten Grenzweg",
+  "start_node": "N01",
+  "nodes": {
+    "N01": {
+      "type": "story",
+      "title": "Aufbruch aus der Wachtwurzel",
+      "text": "Noch bevor der Frühnebel aus dem Herzland gewichen ist, erreicht eine Nachricht die hohle Eiche der Wachtwurzel. Eine Lieferung der Bruchstein-Gilde — Eisenbeschläge, Seile und Werkzeug für den südlichen Wachtposten — ist auf dem Alten Grenzweg überfallen worden. Ein verletzter Dachskurier hat sich nur noch mit Mühe bis zur Farnlichtung geschleppt.\n\nAm Versammlungstisch herrscht angespannte Stille. Hochältester Aldric vom Eichenbund zögert, eigene Wachen zu entsenden: Ein falscher Schritt an der Grenze zum Dornengrund könnte offenen Krieg mit Fürst Varek bedeuten. Die großen Fraktionen halten euch noch für unerfahrene Anfänger — doch genau jetzt braucht der Wald jemanden, der unabhängig handelt.\n\nIhr packt eure Ausrüstung, prüft eure Pfoten und brecht auf. Zwei Wege führen zum Alten Grenzweg: oben über die schmalen, rutschigen Buchenäste — oder unten durch das dichte, verwachsene Farndickicht.",
+      "choices": [
+        {
+          "id": "S01_N01_A",
+          "label": "Über die hohen Buchenäste eilen",
+          "next": "N02"
+        },
+        {
+          "id": "S01_N01_B",
+          "label": "Durch das dichte Farndickicht vorstoßen",
+          "next": "N03"
+        }
+      ],
+      "audio_de": "assets/s01/n01_de.wav"
     },
-    {
-     "id": "S01_N01_B",
-     "label": "Durch das Dornendickicht gehen",
-     "next": "N03"
-    }
-   ]
-  },
-  "N02": {
-   "type": "challenge",
-   "title": "Die Felswand",
-   "text": "Erst müsst ihr hinauf. Oben heißt es: leise sein und die Spur finden.",
-   "challenge": {
-    "mode": "sequence",
-    "threat_label": "Lose Steine",
-    "round_penalty": "Ein zufälliger Spieler wirft 1 Karte ab.",
-    "stages": [
-     {
-      "skill": "motion",
-      "label": "Bewegung: Klettern",
-      "icon": "🐿️",
-      "target_per_player": 6
-     },
-     {
-      "skill": "sense",
-      "label": "Spürsinn: Spur finden",
-      "icon": "🦔",
-      "target_per_player": 5
-     }
-    ]
-   },
-   "outcomes": [
-    {
-     "id": "S01_N02_WIN",
-     "label": "Der Spur zum Damm folgen",
-     "next": "N04",
-     "requires_success": true
+    "N02": {
+      "type": "challenge",
+      "title": "Die hohen Buchenäste",
+      "text": "Der Morgentau macht die Rinde glatt wie nasses Moos. Tief unter euch knacken alte Zweige, während der Wind die Kronen gegeneinanderreibt. Erst müsst ihr sicher hinüberbalancieren — dann haltet ihr oben Ausschau nach Rauch, Spuren und möglichen Hinterhalten auf dem Grenzweg.",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label": "Rutschige Rinde & Böen",
+        "round_penalty": "Ein zufälliger Spieler wirft 1 Handkarte ab (oder verliert 1 Leben, falls keine Handkarten mehr vorhanden sind).",
+        "stages": [
+          {
+            "skill": "motion",
+            "label": "Bewegung: Über die Äste balancieren",
+            "icon": "🐿️",
+            "target_per_player": 6
+          },
+          {
+            "skill": "sense",
+            "label": "Spürsinn: Hinterhalt & Spuren erspähen",
+            "icon": "🦉",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S01_N02_WIN",
+          "label": "Ungesehen zum Alten Grenzweg absteigen",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S01_N02_BACK",
+          "label": "Zu riskant: hinunter ins Farndickicht",
+          "next": "N03"
+        }
+      ],
+      "audio_de": "assets/s01/n02_de.wav"
     },
-    {
-     "id": "S01_N02_BACK",
-     "label": "Umkehren und durch die Dornen gehen",
-     "next": "N03"
-    }
-   ]
-  },
-  "N03": {
-   "type": "challenge",
-   "title": "Das Dornendickicht",
-   "text": "Die Ranken geben nur nach, wenn ihr kräftig zerrt und geschickt hindurchschlüpft. Beides geht gleichzeitig.",
-   "challenge": {
-    "mode": "parallel",
-    "threat_label": "Spitze Dornen",
-    "round_penalty": "Jeder Spieler erleidet 1 Schaden.",
-    "stages": [
-     {
-      "skill": "strength",
-      "label": "Stärke: Ranken zerreißen",
-      "icon": "🦡",
-      "target_per_player": 5
-     },
-     {
-      "skill": "dexterity",
-      "label": "Geschick: Durchschlüpfen",
-      "icon": "🐭",
-      "target_per_player": 5
-     }
-    ]
-   },
-   "outcomes": [
-    {
-     "id": "S01_N03_WIN",
-     "label": "Weiter zum Damm",
-     "next": "N04",
-     "requires_success": true
+    "N03": {
+      "type": "challenge",
+      "title": "Das dichte Farndickicht",
+      "text": "Unter dem hohen Farn ist es kühl, dunkel und eng. Brombeerranken spannen sich wie natürliche Stolperdrähte quer über den Pfad. Ihr müsst gleichzeitig schwere Äste beiseitestemmen und geschickt durch die schmalen Lücken schlüpfen, wenn ihr rechtzeitig am Überfallort ankommen wollt.",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label": "Brombeerranken & Gestrüpp",
+        "round_penalty": "Jeder Spieler erleidet 1 Schaden (Block ist möglich).",
+        "stages": [
+          {
+            "skill": "strength",
+            "label": "Stärke: Äste und Ranken beiseitedrücken",
+            "icon": "🦡",
+            "target_per_player": 5
+          },
+          {
+            "skill": "dexterity",
+            "label": "Geschick: Lautlos hindurchschlüpfen",
+            "icon": "🐭",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S01_N03_WIN",
+          "label": "Auf den Alten Grenzweg hinausbrechen",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S01_N03_FAIL",
+          "label": "Zerkratzt und verspätet umkehren",
+          "next": "E03"
+        }
+      ],
+      "audio_de": "assets/s01/n03_de.wav"
     },
-    {
-     "id": "S01_N03_FAIL",
-     "label": "Zerkratzt aufgeben",
-     "next": "E02"
-    }
-   ]
-  },
-  "N04": {
-   "type": "story",
-   "title": "Der Damm",
-   "text": "Ein mürrischer Biber namens Borko hat den Bach aufgestaut. Er will einen eigenen See und niemanden fragen.",
-   "choices": [
-    {
-     "id": "S01_N04_A",
-     "label": "Mit Borko verhandeln",
-     "next": "N05"
+    "N04": {
+      "type": "story",
+      "title": "Der überfallene Karren",
+      "text": "Der Alte Grenzweg riecht nach feuchter Erde, zerquetschtem Farn und frischem Harz. Quer über den Pfad liegt der umgestürzte Handkarren der Bruchstein-Gilde. Ein Rad ist gebrochen, Werkzeugteile blitzen zwischen den Blättern.\n\nUnter einem umgekippten Brett ächzt ein junger Dachs — Tarek, der Begleiter des Kuriers. Er ist eingeklemmt, aber bei Bewusstsein. „Sie trugen das Dornen-Zeichen“, keucht er. „Doch ihre Bewegungen... das waren keine gewöhnlichen Grenzpatrouillen.“\n\nTatsächlich: Neben einer abgerissenen Eisenkiste entdeckt ihr eine schmale, metallisch glänzende Elsterfeder — das Zeichen der Silberfedern — und ein kunstvoll verflochtenes Schnurstück mit dem dunklen Doppelknoten der Nebelkrallen. Jemand will, dass dieser Überfall nach der Dornenkrone aussieht.\n\nAus der Ferne sind bereits Schritte zu hören. Die Nebelschwaden reißen auf, und leichter Regen setzt ein. Ihr habt kaum Zeit: Wollt ihr zuerst Tarek befreien und die schwere Kiste bergen — oder sofort die frische Spur der Diebe sichern, bevor der Regen alles verwäscht?",
+      "choices": [
+        {
+          "id": "S01_N04_A",
+          "label": "Tarek befreien und die schwere Kiste bergen",
+          "next": "N05"
+        },
+        {
+          "id": "S01_N04_B",
+          "label": "Die frischen Spuren im Regen sichern und verfolgen",
+          "next": "N06"
+        }
+      ],
+      "audio_de": "assets/s01/n04_de.wav"
     },
-    {
-     "id": "S01_N04_B",
-     "label": "Den Damm einreißen",
-     "next": "N06"
-    }
-   ]
-  },
-  "N05": {
-   "type": "challenge",
-   "title": "Borkos Bedingungen",
-   "text": "Borko hört nur zu, wenn ihr ihn wirklich überzeugt.",
-   "challenge": {
-    "mode": "sequence",
-    "threat_label": "Borkos Geduld",
-    "round_penalty": "Alle wählen: 1 Karte abwerfen.",
-    "stages": [
-     {
-      "skill": "charisma",
-      "label": "Charisma: Überzeugen",
-      "icon": "🦊",
-      "target_per_player": 8
-     }
-    ]
-   },
-   "outcomes": [
-    {
-     "id": "S01_N05_WIN",
-     "label": "Frieden schließen",
-     "next": "E01",
-     "requires_success": true
+    "N05": {
+      "type": "challenge",
+      "title": "Die versperrte Wurzelrinne",
+      "text": "Das schwere Eichenbrett hat sich tief in die feuchte Wurzelrinne gebohrt. Jeder Ruck droht, den Karren weiter abrutschen zu lassen. Ihr müsst mit vereinter Kraft anheben und zugleich die instabilen Stellen genau im Blick behalten, damit Tarek unversehrt freikommt.",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label": "Rutschender Karren",
+        "round_penalty": "Ein zufälliger Spieler erleidet 2 Schaden (Block möglich) oder alle werfen je 1 Handkarte ab.",
+        "stages": [
+          {
+            "skill": "strength",
+            "label": "Stärke: Karren und Brett anheben",
+            "icon": "🦌",
+            "target_per_player": 7
+          },
+          {
+            "skill": "sense",
+            "label": "Spürsinn: Tragpunkte & Beweise sichern",
+            "icon": "🦔",
+            "target_per_player": 4
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S01_N05_WIN",
+          "label": "Tarek versorgen und Richtung Grenzstein aufbrechen",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S01_N05_FAIL",
+          "label": "Der Regen wird zu stark — Rückzug mit Tarek",
+          "next": "E02"
+        }
+      ],
+      "audio_de": "assets/s01/n05_de.wav"
     },
-    {
-     "id": "S01_N05_FIGHT",
-     "label": "Genug geredet: an den Damm",
-     "next": "N06"
-    }
-   ]
-  },
-  "N06": {
-   "type": "challenge",
-   "title": "Sturm auf den Damm",
-   "text": "Borko verteidigt sein Bauwerk mit Schwanzschlägen.",
-   "challenge": {
-    "mode": "parallel",
-    "threat_label": "Schwanzschlag",
-    "round_penalty": "Borko greift an: 2 Schaden, Block möglich.",
-    "stages": [
-     {
-      "skill": "strength",
-      "label": "Stärke: Damm brechen",
-      "icon": "🦡",
-      "target_per_player": 9
-     },
-     {
-      "skill": "finesse",
-      "label": "Finesse: Borko ablenken",
-      "icon": "🦝",
-      "target_per_player": 4
-     }
-    ]
-   },
-   "outcomes": [
-    {
-     "id": "S01_N06_WIN",
-     "label": "Das Wasser befreien",
-     "next": "E01",
-     "requires_success": true
+    "N06": {
+      "type": "challenge",
+      "title": "Die Spur im Morgenregen",
+      "text": "Der einsetzende Regen trommelt auf das Laub. Die Abdrücke der Diebe füllen sich bereits mit dunklem Wasser. Wenn ihr die Wahrheit beweisen wollt, müsst ihr lautlos und schnell durch das Unterholz huschen, um die flüchtige Spur nicht zu verlieren — und noch einen Rest der verlorenen Ausrüstung einzusammeln.",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label": "Schwindende Spur",
+        "round_penalty": "Alle Spieler werfen 1 Handkarte ab.",
+        "stages": [
+          {
+            "skill": "dexterity",
+            "label": "Geschick: Beweisstücke sicher bergen",
+            "icon": "🦝",
+            "target_per_player": 6
+          },
+          {
+            "skill": "motion",
+            "label": "Bewegung: Den Tätern den Weg abschneiden",
+            "icon": "🐸",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S01_N06_WIN",
+          "label": "Den Grenzstein rechtzeitig erreichen",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S01_N06_FAIL",
+          "label": "Die Spur verliert sich — Rückzug mit Warnung",
+          "next": "E02"
+        }
+      ],
+      "audio_de": "assets/s01/n06_de.wav"
     },
-    {
-     "id": "S01_N06_FAIL",
-     "label": "Rückzug",
-     "next": "E02"
+    "N07": {
+      "type": "story",
+      "title": "Begegnung am Grenzstein",
+      "text": "An einem bemoosten Grenzstein versperrt euch eine Patrouille der Dornenkrone den Weg. An ihrer Spitze steht Hauptmann Krag, ein sehniger Marder mit vernarbter Schnauze und kaltem Blick. Hinter ihm sichern zwei Späher den Pfad.\n\n„Ihr habt auf diesem Weg nichts verloren, Waldwache“, knurrt Krag und zeigt auf die Eisenbeschläge. „Die Bruchstein-Gilde hat ihren Wegzoll nicht bezahlt. Gebt die Kiste und die Beweise her — oder tragt die Folgen für den gesamten Eichenbund.“\n\nDoch sein Blick verrät etwas anderes: Als er die schimmernde Elsterfeder und den Doppelknoten bemerkt, verengen sich seine Augen kurz. Er weiß genau, dass jemand versucht, seinen Namen für ein schmutziges Spiel zu missbrauchen.\n\nDie Luft ist zum Zerreißen gespannt. Wollt ihr Krag mit klaren Worten und eurem Fund in die Enge treiben — oder die Stellung mit Kraft und List halten, bis die Lieferung sicher ist?",
+      "choices": [
+        {
+          "id": "S01_N07_A",
+          "label": "Krag konfrontieren und verhandeln",
+          "next": "N08"
+        },
+        {
+          "id": "S01_N07_B",
+          "label": "Die Kiste verteidigen und durchbrechen",
+          "next": "N09"
+        }
+      ],
+      "audio_de": "assets/s01/n07_de.wav"
+    },
+    "N08": {
+      "type": "challenge",
+      "title": "Worte statt Klingen",
+      "text": "Krag ist misstrauisch und ungeduldig — jeder falsche Ton könnte die Situation eskalieren lassen. Ihr müsst ihm glaubhaft machen, dass auch die Dornenkrone hier benutzt wird, und gleichzeitig die Beweisstücke unauffällig außer Reichweite seiner Späher halten.",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label": "Krags Misstrauen",
+        "round_penalty": "Jeder Spieler erleidet 1 Schaden (Späher drängen vor) oder wirft 1 Handkarte ab.",
+        "stages": [
+          {
+            "skill": "charisma",
+            "label": "Charisma: Krag überzeugen",
+            "icon": "🐦",
+            "target_per_player": 8
+          },
+          {
+            "skill": "finesse",
+            "label": "Finesse: Die Späher ablenken & Beweise schützen",
+            "icon": "🦊",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S01_N08_WIN",
+          "label": "Krag zieht zögernd ab — die Wahrheit bleibt in eurer Hand",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S01_N08_FIGHT",
+          "label": "Das Gespräch scheitert — jetzt entscheidet das Gefecht",
+          "next": "N09"
+        }
+      ],
+      "audio_de": "assets/s01/n08_de.wav"
+    },
+    "N09": {
+      "type": "challenge",
+      "title": "Gefecht am Alten Grenzweg",
+      "text": "Krag zischt einen Befehl, und seine Späher preschen aus dem Gebüsch hervor. Schilde klirren, Nadeln und Keulen blitzen im nassen Morgenlicht. Haltet die Stellung, durchbrecht ihre Linie und schützt die Kiste der Bruchstein-Gilde!",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label": "Krag & die Grenzspäher",
+        "round_penalty": "Angriff: Jeder Spieler erleidet 2 Schaden (Block möglich).",
+        "stages": [
+          {
+            "skill": "strength",
+            "label": "Stärke: Die Patrouille zurückdrängen",
+            "icon": "🦡",
+            "target_per_player": 9
+          },
+          {
+            "skill": "finesse",
+            "label": "Finesse: Krags Taktik durchkreuzen",
+            "icon": "🦊",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S01_N09_WIN",
+          "label": "Die Patrouille weicht zurück — der Weg ist frei",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S01_N09_FAIL",
+          "label": "Geordneter Rückzug unter Verlusten",
+          "next": "E02"
+        }
+      ],
+      "audio_de": "assets/s01/n09_de.wav"
+    },
+    "E01": {
+      "type": "ending",
+      "title": "Der erste Beweis",
+      "text": "Als die Wolken aufreißen, kehrt die Waldwache in die Wachtwurzel zurück. Die Lieferung der Bruchstein-Gilde ist sicher, und die Nachricht über euren Mut verbreitet sich schnell: Hochältester Aldric nickt anerkennend, und Meisterin Brunna lässt ausrichten, dass die Gilde ihre Schulden nicht vergisst.\n\nDoch auf dem Tisch der Wachtwurzel liegen die beiden stummen Zeugen des Überfalls: die schimmernde Elsterfeder der Silberfedern und der dunkle Doppelknoten der Nebelkrallen. Der Überfall war kein Zufall — er war erst der Anfang.\n\nVerteilt nun die Belohnungskarten dieser Session an eure Charaktere und speichert euer Entscheidungs-Log.",
+      "choices": [
+        {
+          "id": "S01_E01_END",
+          "label": "Session beenden und Log speichern"
+        }
+      ],
+      "audio_de": "assets/s01/e01_de.wav"
+    },
+    "E02": {
+      "type": "ending",
+      "title": "Ein hoher Preis",
+      "text": "Erschöpft, aber entschlossen erreicht ihr wieder die Wachtwurzel. Nicht alles konnte gerettet werden, und die Stimmung an der Grenze bleibt gefährlich angespannt. Doch ihr habt überlebt — und ihr bringt eine Warnung mit, die niemand ignorieren kann: Hinter den Überfällen am Alten Grenzweg steckt mehr als nur die Dornenkrone.\n\nVerteilt nun die Belohnungskarten dieser Session an eure Charaktere und speichert euer Entscheidungs-Log.",
+      "choices": [
+        {
+          "id": "S01_E02_END",
+          "label": "Session beenden und Log speichern"
+        }
+      ],
+      "audio_de": "assets/s01/e02_de.wav"
+    },
+    "E03": {
+      "type": "ending",
+      "title": "Rückzug im Morgennebel",
+      "text": "Zerkratzt und durchnässt kehrt ihr unverrichteter Dinge in die Wachtwurzel zurück. Der Alte Grenzweg bleibt für die nächste Zeit gesperrt, und das Misstrauen zwischen Eichenbund und Dornenkrone wächst mit jedem Tag. Doch die Waldwache gibt nicht auf: Aus dieser Niederlage werdet ihr lernen.\n\nVerteilt nun die Belohnungskarten dieser Session an eure Charaktere und speichert euer Entscheidungs-Log.",
+      "choices": [
+        {
+          "id": "S01_E03_END",
+          "label": "Session beenden und Log speichern"
+        }
+      ],
+      "audio_de": "assets/s01/e03_de.wav"
     }
-   ]
-  },
-  "E01": {
-   "type": "ending",
-   "title": "Der Bach singt wieder",
-   "text": "Das Wasser fließt, die Frösche quaken. Der Wald wird sich an euren Einsatz erinnern.",
-   "choices": [
-    {
-     "id": "S01_E01_END",
-     "label": "Session beenden und Log speichern"
-    }
-   ]
-  },
-  "E02": {
-   "type": "ending",
-   "title": "Noch ist es still",
-   "text": "Erschöpft kehrt ihr um. Der Bach bleibt trocken, doch ihr gebt den Wald nicht auf.",
-   "choices": [
-    {
-     "id": "S01_E02_END",
-     "label": "Session beenden und Log speichern"
-    }
-   ]
   }
- }
 }
