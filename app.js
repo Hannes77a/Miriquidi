@@ -1,4 +1,5 @@
 const state = {
+  sessionsIndex: [],
   session: null,
   currentNodeId: null,
   decisions: [],
@@ -6,18 +7,26 @@ const state = {
   progress: [],
   history: [],
   challengeRound: 1,
-  textLang: "de"
+  textLang: "de",
+  partyName: "",
+  sheetUrl: ""
 };
 
 try {
   state.textLang = localStorage.getItem("miriquidi-text-lang") || "de";
+  state.partyName = localStorage.getItem("miriquidi-party-name") || "";
+  state.sheetUrl = localStorage.getItem("miriquidi-sheet-url") || "";
 } catch {}
 
 const el = {
   title: document.getElementById("app-title"),
   subtitle: document.getElementById("session-subtitle"),
   playerCount: document.getElementById("player-count"),
-  sessionUpload: document.getElementById("session-upload"),
+  sessionSelect: document.getElementById("session-select"),
+  partyName: document.getElementById("party-name"),
+  sheetUrl: document.getElementById("sheet-url"),
+  btnSyncParty: document.getElementById("btn-sync-party"),
+  syncStatus: document.getElementById("sync-status"),
   btnReset: document.getElementById("btn-reset"),
   badge: document.getElementById("node-badge"),
   nodeId: document.getElementById("node-id-label"),
@@ -48,16 +57,71 @@ const pickLang = (obj, base, lang = state.textLang) => {
   return obj[`${base}_de`] || obj[base] || obj[`${base}_en`] || "";
 };
 
-async function loadDefaultSession() {
+async function loadSessionsIndex() {
   try {
-    const res = await fetch("./sessions/s01/session_01.json");
+    const res = await fetch("./sessions/sessions_index.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    state.sessionsIndex = Array.isArray(data.sessions) ? data.sessions : [];
+    renderSessionSelect();
+    if (state.sessionsIndex.length > 0) {
+      await loadSessionByPath(state.sessionsIndex[0].path);
+    }
+  } catch (err) {
+    await loadSessionByPath("./sessions/s01/session_01.json");
+  }
+}
+
+function renderSessionSelect() {
+  if (!el.sessionSelect) return;
+  const currentId = state.session?.session_id;
+  el.sessionSelect.innerHTML = "";
+  state.sessionsIndex.forEach((s) => {
+    const label = state.textLang === "en" ? s.label_en || s.label_de : s.label_de || s.label_en;
+    el.sessionSelect.add(new Option(label, s.path, false, s.id === currentId));
+  });
+}
+
+async function loadSessionByPath(path) {
+  try {
+    const res = await fetch(path);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     initSession(data);
+    renderSessionSelect();
   } catch (err) {
-    el.nodeTitle.textContent = "Session konnte nicht automatisch geladen werden";
+    el.nodeTitle.textContent = "Session konnte nicht geladen werden";
     el.nodeText.textContent =
-      "Falls du index.html direkt per Doppelklick geöffnet hast, nutze „Menü → JSON laden“ für sessions/session_01.json oder starte einen lokalen Server / GitHub Pages.";
+      "Bitte prüfe, ob die Session-Datei auf GitHub/im Server-Ordner unter " + path + " vorhanden ist.";
+  }
+}
+
+async function syncPartyProgress(isAuto = false) {
+  const party = (state.partyName || "").trim();
+  const url = (state.sheetUrl || "").trim();
+  if (!url || !party) {
+    if (!isAuto && el.syncStatus) {
+      el.syncStatus.textContent = "Bitte Gruppenname und Google Sheet Sync-URL eintragen.";
+    }
+    return;
+  }
+  if (el.syncStatus) el.syncStatus.textContent = "Speichere Fortschritt …";
+  try {
+    const payload = {
+      party,
+      session_id: state.session?.session_id || "",
+      last_ending: state.currentNodeId || "",
+      decisions: state.decisions
+    };
+    await fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (el.syncStatus) el.syncStatus.textContent = `Gespeichert für „${party}“.`;
+  } catch (err) {
+    if (el.syncStatus) el.syncStatus.textContent = "Sync fehlgeschlagen (URL prüfen).";
   }
 }
 
@@ -154,6 +218,7 @@ function renderNode(preserveChallenge = false) {
         state.currentNodeId = opt.next;
         renderNode(false);
       } else {
+        syncPartyProgress(true);
         downloadLog();
       }
     });
@@ -284,19 +349,26 @@ el.playerCount.addEventListener("change", () => {
   }
 });
 
-el.sessionUpload.addEventListener("change", async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  try {
-    const text = await file.text();
-    const data = JSON.parse(text);
-    initSession(data);
-    el.menu.close();
-    e.target.value = "";
-  } catch (err) {
-    alert("Ungültige JSON-Datei.");
-  }
+el.sessionSelect.addEventListener("change", async () => {
+  const path = el.sessionSelect.value;
+  if (!path) return;
+  await loadSessionByPath(path);
+  el.menu.close();
 });
+
+el.partyName.value = state.partyName;
+el.partyName.addEventListener("input", () => {
+  state.partyName = el.partyName.value;
+  try { localStorage.setItem("miriquidi-party-name", state.partyName); } catch {}
+});
+
+el.sheetUrl.value = state.sheetUrl;
+el.sheetUrl.addEventListener("input", () => {
+  state.sheetUrl = el.sheetUrl.value;
+  try { localStorage.setItem("miriquidi-sheet-url", state.sheetUrl); } catch {}
+});
+
+el.btnSyncParty.addEventListener("click", () => syncPartyProgress(false));
 
 el.btnMenu.addEventListener("click", () => el.menu.showModal());
 
@@ -333,7 +405,8 @@ el.textLang.value = state.textLang;
 el.textLang.addEventListener("change", () => {
   state.textLang = el.textLang.value;
   try { localStorage.setItem("miriquidi-text-lang", state.textLang); } catch {}
+  renderSessionSelect();
   renderNode(true);
 });
 
-loadDefaultSession();
+loadSessionsIndex();
