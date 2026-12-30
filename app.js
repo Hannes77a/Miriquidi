@@ -50,7 +50,7 @@ const pickLang = (obj, base, lang = state.textLang) => {
 
 async function loadDefaultSession() {
   try {
-    const res = await fetch("./sessions/session_01.json");
+    const res = await fetch("./sessions/s01/session_01.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     initSession(data);
