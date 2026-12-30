@@ -408,3 +408,17 @@ body {
 .entry input { width: 70px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
 .ch-message { min-height: 1.4em; color: var(--gold); text-align: center; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+:root { color-scheme: dark; }
+select option { background: var(--surface); color: var(--text); }
+.skill { font-size: 1.6rem; font-weight: 800; }
+.action { color: var(--muted); min-height: 1.4em; margin-bottom: 6px; }
+.score { font-size: 2.2rem; font-weight: 800; }
+.plus { width: 60px; height: 60px; border-radius: 50%; border: none; background: var(--accent); color: #0e1913; font-size: 2.2rem; font-weight: 800; cursor: pointer; }
+.plus:disabled { opacity: .4; cursor: not-allowed; }
+.voice-label { display: block; margin-bottom: 12px; }
+.voice-label select { display: block; width: 100%; padding: 8px; margin-top: 4px; border-radius: 8px; border: 1px solid var(--border); }
+#pad-display { display: block; text-align: center; font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keys .btn { min-height: 58px; font-size: 1.4rem; }
+.keys [data-key="del"] { font-size: 1rem; }

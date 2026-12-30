@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Die Wächter des Miriquidi – Companion WebApp</title>
+  <title>The Guardians of the Miriquidi</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div>
-        <h1 id="app-title">Die Wächter des Miriquidi</h1>
+        <h1 id="app-title">The Guardians of the Miriquidi</h1>
         <p class="subtitle" id="session-subtitle"></p>
       </div>
       <div class="controls">
@@ -56,10 +56,6 @@
             <button id="btn-next-round" class="btn btn-secondary btn-sm" type="button">Runde beenden</button>
             <button id="btn-undo" class="btn btn-ghost btn-sm" type="button">Letzten Eintrag zurücknehmen</button>
           </div>
-          <div class="dice-helper">
-            <button id="btn-roll-dice" class="btn btn-secondary btn-sm" type="button">🎲 6 Würfel würfeln</button>
-            <div id="dice-results" class="dice-results"></div>
-          </div>
         </div>
 
         <div id="reward-panel" class="reward-panel" hidden>
@@ -78,6 +74,9 @@
       <h3>Menü</h3>
       <form method="dialog"><button class="btn btn-ghost btn-sm">Schließen</button></form>
     </div>
+    <label class="voice-label">Erzählstimme (ohne MP3)
+      <select id="voice-select"></select>
+    </label>
     <label class="btn btn-secondary full">JSON laden
       <input type="file" id="session-upload" accept=".json" hidden />
     </label>
@@ -85,6 +84,15 @@
     <h4>Entscheidungs-Log</h4>
     <ul id="decision-log" class="log-list"></ul>
     <button id="btn-download-log" class="btn btn-primary full" type="button">Log herunterladen</button>
+  </dialog>
+
+  <dialog id="pad" class="card menu">
+    <div class="menu-head">
+      <h3 id="pad-title"></h3>
+      <form method="dialog"><button class="btn btn-ghost btn-sm" aria-label="Abbrechen">✕</button></form>
+    </div>
+    <output id="pad-display">0</output>
+    <div class="keys"><button type="button" class="btn btn-secondary" data-key="1">1</button><button type="button" class="btn btn-secondary" data-key="2">2</button><button type="button" class="btn btn-secondary" data-key="3">3</button><button type="button" class="btn btn-secondary" data-key="4">4</button><button type="button" class="btn btn-secondary" data-key="5">5</button><button type="button" class="btn btn-secondary" data-key="6">6</button><button type="button" class="btn btn-secondary" data-key="7">7</button><button type="button" class="btn btn-secondary" data-key="8">8</button><button type="button" class="btn btn-secondary" data-key="9">9</button><button type="button" class="btn btn-ghost" data-key="del">Löschen</button><button type="button" class="btn btn-secondary" data-key="0">0</button><button type="button" class="btn btn-primary" data-key="ok" aria-label="Eintragen">✓</button></div>
   </dialog>
 
   <script src="app.js"></script>

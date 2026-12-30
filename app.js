@@ -32,8 +32,7 @@ const el = {
   btnUndo: document.getElementById("btn-undo"),
   menu: document.getElementById("menu"),
   btnMenu: document.getElementById("btn-menu"),
-  btnRollDice: document.getElementById("btn-roll-dice"),
-  diceResults: document.getElementById("dice-results"),
+  voice: document.getElementById("voice-select"),
   rewardPanel: document.getElementById("reward-panel"),
   rewardList: document.getElementById("reward-list"),
   choices: document.getElementById("choices-container"),
@@ -58,7 +57,7 @@ function initSession(sessionData) {
   state.session = sessionData;
   state.currentNodeId = sessionData.start_node;
   state.decisions = [];
-  el.title.textContent = sessionData.title || "Die Wächter des Miriquidi";
+  el.title.textContent = sessionData.title || "The Guardians of the Miriquidi";
   el.subtitle.textContent = sessionData.subtitle || "";
   el.btnDownloadLog.textContent = `decisions_${(sessionData.session_id || "s01").toLowerCase()}.txt herunterladen`;
 
@@ -72,6 +71,21 @@ function stopSpeech() {
   }
 }
 
+const germanVoices = () =>
+  "speechSynthesis" in window
+    ? window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("de"))
+    : [];
+
+function fillVoices() {
+  let saved = "";
+  try { saved = localStorage.getItem("miriquidi-voice") || ""; } catch {}
+  // natürlich klingende Stimmen zuerst
+  const voices = germanVoices().sort((a, b) => /natural/i.test(b.name) - /natural/i.test(a.name));
+  el.voice.innerHTML = "";
+  voices.forEach((v) => el.voice.add(new Option(v.name, v.name, false, v.name === saved)));
+  if (!voices.length) el.voice.add(new Option("Standardstimme", ""));
+}
+
 function speakText(text) {
   stopSpeech();
   if (!("speechSynthesis" in window)) {
@@ -81,6 +95,8 @@ function speakText(text) {
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = "de-DE";
   utter.rate = 0.98;
+  const voice = germanVoices().find((v) => v.name === el.voice.value);
+  if (voice) utter.voice = voice;
   window.speechSynthesis.speak(utter);
 }
 
@@ -119,7 +135,6 @@ function renderNode() {
     state.history = [];
     state.challengeRound = 1;
     el.challengePanel.hidden = false;
-    el.diceResults.innerHTML = "";
     el.chMessage.textContent = "";
     el.chThreat.textContent = node.challenge.threat_label || "";
     buildBarometers(node.challenge);
@@ -182,29 +197,55 @@ function buildBarometers(challenge) {
   challenge.stages.forEach((stage, i) => {
     const box = document.createElement("div");
     box.className = "baro";
+    const [skill, action] = stage.label.split(": ");
     box.innerHTML = `
+      <div class="skill">${skill}</div>
+      <div class="action">${action ? `(${action})` : ""}</div>
       <div class="crown">🌳</div>
       <div class="trunk"><div class="sap"></div><span class="climber">${stage.icon || "🐿️"}</span></div>
-      <strong>${stage.label}</strong>
-      <div><span class="now">0</span> / <span class="goal"></span></div>
-      <div class="entry">
-        <input type="number" min="1" inputmode="numeric" placeholder="Wert" aria-label="Erzielter Wert für ${stage.label}" />
-        <button class="btn btn-primary btn-sm" type="button">Eintragen</button>
-      </div>`;
-    const input = box.querySelector("input");
-    const add = () => {
-      const value = Math.floor(Number(input.value));
-      if (!(value > 0) || isLocked(challenge, i)) return;
-      state.progress[i] += value;
-      state.history.push({ i, value });
-      input.value = "";
-      updateChallengeUI(challenge);
-    };
-    box.querySelector("button").addEventListener("click", add);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
+      <div class="score"><span class="now">0</span> / <span class="goal"></span></div>
+      <button class="plus" type="button" aria-label="Wert für ${skill} eintragen">+</button>`;
+    box.querySelector(".plus").addEventListener("click", () => openPad(i, skill));
     el.barometers.appendChild(box);
   });
 }
+
+// Zahlenfeld
+const pad = { el: document.getElementById("pad"), stage: 0, value: "" };
+
+function openPad(i, skill) {
+  pad.stage = i;
+  pad.value = "";
+  document.getElementById("pad-title").textContent = skill;
+  document.getElementById("pad-display").textContent = "0";
+  pad.el.showModal();
+  pad.el.focus();
+}
+
+function pressKey(key) {
+  if (key === "ok") {
+    const value = Number(pad.value);
+    pad.el.close();
+    const challenge = state.session?.nodes?.[state.currentNodeId]?.challenge;
+    if (!(value > 0) || !challenge) return;
+    state.progress[pad.stage] += value;
+    state.history.push({ i: pad.stage, value });
+    updateChallengeUI(challenge);
+    return;
+  }
+  pad.value = key === "del" ? pad.value.slice(0, -1) : (pad.value + key).slice(0, 3);
+  document.getElementById("pad-display").textContent = pad.value || "0";
+}
+
+pad.el.querySelectorAll("[data-key]").forEach((b) =>
+  b.addEventListener("click", () => pressKey(b.dataset.key))
+);
+pad.el.addEventListener("keydown", (e) => {
+  const key = /^[0-9]$/.test(e.key) ? e.key : e.key === "Backspace" ? "del" : e.key === "Enter" ? "ok" : null;
+  if (!key) return;
+  e.preventDefault();
+  pressKey(key);
+});
 
 function updateChallengeUI(challenge) {
   el.chRound.textContent = String(state.challengeRound);
@@ -218,7 +259,7 @@ function updateChallengeUI(challenge) {
     box.querySelector(".goal").textContent = goal;
     box.classList.toggle("done", isDone(challenge, i));
     box.classList.toggle("locked", locked);
-    box.querySelectorAll("input, button").forEach((c) => (c.disabled = locked || isDone(challenge, i)));
+    box.querySelector(".plus").disabled = locked || isDone(challenge, i);
   });
   const won = challenge.stages.every((_, i) => isDone(challenge, i));
   el.choices.querySelectorAll("[data-success]").forEach((b) => (b.disabled = !won));
@@ -294,7 +335,6 @@ el.btnNextRound.addEventListener("click", () => {
   if (!challenge) return;
   el.chMessage.textContent = `Ende Runde ${state.challengeRound}: ${challenge.round_penalty || ""}`;
   state.challengeRound += 1;
-  el.diceResults.innerHTML = "";
   updateChallengeUI(challenge);
 });
 
@@ -306,11 +346,13 @@ el.btnUndo.addEventListener("click", () => {
   updateChallengeUI(challenge);
 });
 
-el.btnRollDice.addEventListener("click", () => {
-  const rolls = Array.from({ length: 6 }, () => Math.floor(Math.random() * 6) + 1);
-  el.diceResults.innerHTML = rolls.map((r) => `<span class="die">${r}</span>`).join("");
-});
-
 el.btnDownloadLog.addEventListener("click", downloadLog);
+
+el.voice.addEventListener("change", () => {
+  try { localStorage.setItem("miriquidi-voice", el.voice.value); } catch {}
+  speakText("Willkommen im Miriquidi.");
+});
+if ("speechSynthesis" in window) window.speechSynthesis.addEventListener("voiceschanged", fillVoices);
+fillVoices();
 
 loadDefaultSession();
