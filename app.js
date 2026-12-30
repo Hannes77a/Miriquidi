@@ -5,8 +5,15 @@ const state = {
   playerCount: 3,
   progress: [],
   history: [],
-  challengeRound: 1
+  challengeRound: 1,
+  textLang: "de",
+  audioLang: "en"
 };
+
+try {
+  state.textLang = localStorage.getItem("miriquidi-text-lang") || "de";
+  state.audioLang = localStorage.getItem("miriquidi-audio-lang") || "en";
+} catch {}
 
 const el = {
   title: document.getElementById("app-title"),
@@ -32,6 +39,8 @@ const el = {
   btnUndo: document.getElementById("btn-undo"),
   menu: document.getElementById("menu"),
   btnMenu: document.getElementById("btn-menu"),
+  textLang: document.getElementById("text-lang-select"),
+  audioLang: document.getElementById("audio-lang-select"),
   voice: document.getElementById("voice-select"),
   rewardPanel: document.getElementById("reward-panel"),
   rewardList: document.getElementById("reward-list"),
@@ -71,16 +80,22 @@ function stopSpeech() {
   }
 }
 
-const germanVoices = () =>
+const getNodeText = (node, lang = state.textLang) =>
+  (lang === "en" ? node.text_en : node.text_de) || node.text || node.text_de || node.text_en || "";
+
+const getNodeAudio = (node, lang = state.audioLang) =>
+  (lang === "en" ? node.audio_en : node.audio_de) || node.audio || "";
+
+const matchingVoices = (lang = state.audioLang) =>
   "speechSynthesis" in window
-    ? window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("de"))
+    ? window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang))
     : [];
 
 function fillVoices() {
   let saved = "";
-  try { saved = localStorage.getItem("miriquidi-voice") || ""; } catch {}
+  try { saved = localStorage.getItem(`miriquidi-voice-${state.audioLang}`) || ""; } catch {}
   // natürlich klingende Stimmen zuerst
-  const voices = germanVoices().sort((a, b) => /natural/i.test(b.name) - /natural/i.test(a.name));
+  const voices = matchingVoices(state.audioLang).sort((a, b) => /natural/i.test(b.name) - /natural/i.test(a.name));
   el.voice.innerHTML = "";
   voices.forEach((v) => el.voice.add(new Option(v.name, v.name, false, v.name === saved)));
   if (!voices.length) el.voice.add(new Option("Standardstimme", ""));
@@ -93,9 +108,9 @@ function speakText(text) {
     return;
   }
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "de-DE";
+  utter.lang = state.audioLang === "en" ? "en-US" : "de-DE";
   utter.rate = 0.98;
-  const voice = germanVoices().find((v) => v.name === el.voice.value);
+  const voice = matchingVoices(state.audioLang).find((v) => v.name === el.voice.value);
   if (voice) utter.voice = voice;
   window.speechSynthesis.speak(utter);
 }
@@ -112,7 +127,7 @@ function renderNode() {
   el.badge.classList.toggle("challenge", node.type === "challenge");
 
   el.nodeTitle.textContent = node.title;
-  el.nodeText.textContent = node.text;
+  el.nodeText.textContent = getNodeText(node, state.textLang);
 
   if (node.image) {
     el.nodeImage.src = node.image;
@@ -121,13 +136,15 @@ function renderNode() {
     el.mediaBox.hidden = true;
   }
 
-  if (node.audio) {
-    el.nodeAudio.src = node.audio;
+  const audioSrc = getNodeAudio(node, state.audioLang);
+  if (audioSrc) {
+    el.nodeAudio.src = audioSrc;
     el.nodeAudio.hidden = false;
   } else {
     el.nodeAudio.hidden = true;
     el.nodeAudio.removeAttribute("src");
   }
+  el.btnTts.textContent = `🔊 Vorlesen (${state.audioLang.toUpperCase()} · Browser-TTS)`;
 
   // Challenge UI
   if (node.type === "challenge" && node.challenge) {
@@ -325,7 +342,7 @@ el.btnReset.addEventListener("click", () => {
 
 el.btnTts.addEventListener("click", () => {
   const node = state.session?.nodes?.[state.currentNodeId];
-  if (node) speakText(`${node.title}. ${node.text}`);
+  if (node) speakText(`${node.title}. ${getNodeText(node, state.audioLang)}`);
 });
 
 el.btnTtsStop.addEventListener("click", stopSpeech);
@@ -348,9 +365,25 @@ el.btnUndo.addEventListener("click", () => {
 
 el.btnDownloadLog.addEventListener("click", downloadLog);
 
+el.textLang.value = state.textLang;
+el.audioLang.value = state.audioLang;
+
+el.textLang.addEventListener("change", () => {
+  state.textLang = el.textLang.value;
+  try { localStorage.setItem("miriquidi-text-lang", state.textLang); } catch {}
+  renderNode();
+});
+
+el.audioLang.addEventListener("change", () => {
+  state.audioLang = el.audioLang.value;
+  try { localStorage.setItem("miriquidi-audio-lang", state.audioLang); } catch {}
+  fillVoices();
+  renderNode();
+});
+
 el.voice.addEventListener("change", () => {
-  try { localStorage.setItem("miriquidi-voice", el.voice.value); } catch {}
-  speakText("Willkommen im Miriquidi.");
+  try { localStorage.setItem(`miriquidi-voice-${state.audioLang}`, el.voice.value); } catch {}
+  speakText(state.audioLang === "en" ? "Welcome to the Miriquidi." : "Willkommen im Miriquidi.");
 });
 if ("speechSynthesis" in window) window.speechSynthesis.addEventListener("voiceschanged", fillVoices);
 fillVoices();

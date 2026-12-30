@@ -74,7 +74,19 @@
       <h3>Menü</h3>
       <form method="dialog"><button class="btn btn-ghost btn-sm">Schließen</button></form>
     </div>
-    <label class="voice-label">Erzählstimme (ohne MP3)
+    <label class="voice-label">Anzeigesprache (Text)
+      <select id="text-lang-select">
+        <option value="de" selected>Deutsch (Standard)</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <label class="voice-label">Vorlesesprache (Audio / TTS)
+      <select id="audio-lang-select">
+        <option value="en" selected>English (Standard)</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <label class="voice-label">Erzählstimme (ohne MP3/WAV)
       <select id="voice-select"></select>
     </label>
     <label class="btn btn-secondary full">JSON laden
