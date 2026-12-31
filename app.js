@@ -103,6 +103,7 @@ async function loadSessionByPath(path) {
 // Speichern im Google Sheet: immer nur eine Anfrage gleichzeitig, der neueste Stand gewinnt
 let pending = null;
 let saving = false;
+let lastError = "";
 
 function save() {
   if (!state.partyName || !state.session) return;
@@ -124,17 +125,32 @@ async function flush() {
   saving = true;
   const data = pending;
   pending = null;
-  showSync("Speichert …");
+  showSync(lastError ? `Neuer Versuch … (zuletzt: ${lastError})` : "Speichert …");
   try {
-    const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(data), keepalive: true });
-    if (!(await res.json()).ok) throw new Error("Speichern abgelehnt");
+    const res = await fetch(SHEET_URL, {
+      method: "POST",
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(30000)
+    });
+    const text = await res.text();
+    let answer;
+    try {
+      answer = JSON.parse(text);
+    } catch {
+      // Google liefert bei Skriptfehlern eine HTML-Seite
+      const plain = new DOMParser().parseFromString(text, "text/html").body.textContent.trim();
+      throw new Error(`HTTP ${res.status}: ${plain.slice(0, 150)}`);
+    }
+    if (!answer.ok) throw new Error("Skript hat das Speichern abgelehnt");
     saving = false;
+    lastError = "";
     showSync(`Gruppe ${data.party}: gespeichert`);
     flush();
-  } catch {
+  } catch (err) {
     saving = false;
     pending = pending || data;
-    showSync("Nicht gespeichert. Neuer Versuch läuft …");
+    lastError = err.name === "TimeoutError" ? "keine Antwort nach 30 Sekunden" : err.message;
+    showSync(`Nicht gespeichert: ${lastError}`);
     setTimeout(flush, 5000);
   }
 }
