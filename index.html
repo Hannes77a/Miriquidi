@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3" />
   <link rel="manifest" href="site.webmanifest?v=3" />
   <meta name="theme-color" content="#24382C" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1.1.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -18,6 +18,7 @@
       <div>
         <h1 id="app-title">The Guardians of the Miriquidi</h1>
         <p class="subtitle" id="session-subtitle"></p>
+        <p class="subtitle" id="save-badge" aria-live="polite"></p>
       </div>
       <div class="controls">
         <label class="control-pill">Sprache:
@@ -69,7 +70,7 @@
       </section>
 
     </main>
-    <footer class="muted" style="text-align:center;font-size:0.75rem;padding:1rem 0 0.5rem;">Version 1.0.3</footer>
+    <footer class="muted" style="text-align:center;font-size:0.75rem;padding:1rem 0 0.5rem;">Version 1.1.0</footer>
   </div>
 
   <dialog id="menu" class="card menu">
@@ -80,18 +81,20 @@
     <label class="voice-label">Session auswählen
       <select id="session-select"></select>
     </label>
-    <label class="voice-label">Gruppe (Party)
-      <input type="text" id="party-name" placeholder="z. B. Gruppe Nord" />
-    </label>
-    <label class="voice-label">Google Sheet Sync-URL (optional)
-      <input type="url" id="sheet-url" placeholder="https://script.google.com/macros/s/.../exec" />
-    </label>
-    <button id="btn-sync-party" class="btn btn-secondary full" type="button">Fortschritt jetzt speichern</button>
+    <button id="btn-switch" class="btn btn-secondary full" type="button">Gruppe wechseln</button>
     <p id="sync-status" class="muted" style="font-size:0.8rem;margin:0;"></p>
     <button id="btn-reset" class="btn btn-secondary full" type="button">Session neu starten</button>
     <h4>Entscheidungs-Log</h4>
     <ul id="decision-log" class="log-list"></ul>
-    <button id="btn-download-log" class="btn btn-primary full" type="button">Log herunterladen</button>
+  </dialog>
+
+  <dialog id="groups" class="card menu">
+    <h3>Welche Gruppe seid ihr?</h3>
+    <p id="groups-status" class="muted" aria-live="polite"></p>
+    <div id="group-list" class="group-list"></div>
+    <div class="entry"><input type="text" id="new-group" maxlength="40" placeholder="Neue Gruppe" /><button id="btn-create" class="btn btn-primary" type="button">Gruppe erstellen</button></div>
+    <button id="btn-retry" class="btn btn-secondary full" type="button" hidden>Erneut versuchen</button>
+    <button id="btn-offline" class="btn btn-ghost full" type="button" hidden>Ohne Speichern spielen</button>
   </dialog>
 
   <dialog id="pad" class="card menu">
@@ -103,6 +106,6 @@
     <div class="keys"><button type="button" class="btn btn-secondary" data-key="1">1</button><button type="button" class="btn btn-secondary" data-key="2">2</button><button type="button" class="btn btn-secondary" data-key="3">3</button><button type="button" class="btn btn-secondary" data-key="4">4</button><button type="button" class="btn btn-secondary" data-key="5">5</button><button type="button" class="btn btn-secondary" data-key="6">6</button><button type="button" class="btn btn-secondary" data-key="7">7</button><button type="button" class="btn btn-secondary" data-key="8">8</button><button type="button" class="btn btn-secondary" data-key="9">9</button><button type="button" class="btn btn-ghost" data-key="del">Löschen</button><button type="button" class="btn btn-secondary" data-key="0">0</button><button type="button" class="btn btn-primary" data-key="ok" aria-label="Eintragen">✓</button></div>
   </dialog>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=1.1.0"></script>
 </body>
 </html>

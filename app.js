@@ -1,3 +1,6 @@
+// Hier die /exec-Adresse eurer Google-Apps-Script-Web-App eintragen:
+const SHEET_URL = "";
+
 const state = {
   sessionsIndex: [],
   session: null,
@@ -8,14 +11,11 @@ const state = {
   history: [],
   challengeRound: 1,
   textLang: "de",
-  partyName: "",
-  sheetUrl: ""
+  partyName: ""
 };
 
 try {
   state.textLang = localStorage.getItem("miriquidi-text-lang") || "de";
-  state.partyName = localStorage.getItem("miriquidi-party-name") || "";
-  state.sheetUrl = localStorage.getItem("miriquidi-sheet-url") || "";
 } catch {}
 
 const el = {
@@ -23,10 +23,15 @@ const el = {
   subtitle: document.getElementById("session-subtitle"),
   playerCount: document.getElementById("player-count"),
   sessionSelect: document.getElementById("session-select"),
-  partyName: document.getElementById("party-name"),
-  sheetUrl: document.getElementById("sheet-url"),
-  btnSyncParty: document.getElementById("btn-sync-party"),
-  syncStatus: document.getElementById("sync-status"),
+  saveBadge: document.getElementById("save-badge"),
+  btnSwitch: document.getElementById("btn-switch"),
+  groups: document.getElementById("groups"),
+  groupsStatus: document.getElementById("groups-status"),
+  groupList: document.getElementById("group-list"),
+  newGroup: document.getElementById("new-group"),
+  btnCreate: document.getElementById("btn-create"),
+  btnRetry: document.getElementById("btn-retry"),
+  btnOffline: document.getElementById("btn-offline"),
   btnReset: document.getElementById("btn-reset"),
   badge: document.getElementById("node-badge"),
   nodeId: document.getElementById("node-id-label"),
@@ -47,8 +52,7 @@ const el = {
   rewardPanel: document.getElementById("reward-panel"),
   rewardList: document.getElementById("reward-list"),
   choices: document.getElementById("choices-container"),
-  decisionLog: document.getElementById("decision-log"),
-  btnDownloadLog: document.getElementById("btn-download-log")
+  decisionLog: document.getElementById("decision-log")
 };
 
 const pickLang = (obj, base, lang = state.textLang) => {
@@ -64,11 +68,9 @@ async function loadSessionsIndex() {
     const data = await res.json();
     state.sessionsIndex = Array.isArray(data.sessions) ? data.sessions : [];
     renderSessionSelect();
-    if (state.sessionsIndex.length > 0) {
-      await loadSessionByPath(state.sessionsIndex[0].path);
-    }
   } catch (err) {
-    await loadSessionByPath("./sessions/s01/session_01.json");
+    state.sessionsIndex = [{ id: "S01", label_de: "Session 1", path: "./sessions/s01/session_01.json" }];
+    renderSessionSelect();
   }
 }
 
@@ -89,40 +91,167 @@ async function loadSessionByPath(path) {
     const data = await res.json();
     initSession(data);
     renderSessionSelect();
+    return true;
   } catch (err) {
     el.nodeTitle.textContent = "Session konnte nicht geladen werden";
     el.nodeText.textContent =
       "Bitte prüfe, ob die Session-Datei auf GitHub/im Server-Ordner unter " + path + " vorhanden ist.";
+    return false;
   }
 }
 
-async function syncPartyProgress(isAuto = false) {
-  const party = (state.partyName || "").trim();
-  const url = (state.sheetUrl || "").trim();
-  if (!url || !party) {
-    if (!isAuto && el.syncStatus) {
-      el.syncStatus.textContent = "Bitte Gruppenname und Google Sheet Sync-URL eintragen.";
-    }
+// Speichern im Google Sheet: immer nur eine Anfrage gleichzeitig, der neueste Stand gewinnt
+let pending = null;
+let saving = false;
+
+function save() {
+  if (!state.partyName || !state.session) return;
+  pending = {
+    party: state.partyName,
+    session_id: state.session.session_id,
+    node: state.currentNodeId,
+    decisions: [...state.decisions],
+    playerCount: state.playerCount,
+    progress: [...state.progress],
+    history: [...state.history],
+    round: state.challengeRound
+  };
+  flush();
+}
+
+async function flush() {
+  if (saving || !pending) return;
+  saving = true;
+  const data = pending;
+  pending = null;
+  showSync("Speichert …");
+  try {
+    const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(data), keepalive: true });
+    if (!(await res.json()).ok) throw new Error("Speichern abgelehnt");
+    saving = false;
+    showSync(`Gruppe ${data.party}: gespeichert`);
+    flush();
+  } catch {
+    saving = false;
+    pending = pending || data;
+    showSync("Nicht gespeichert. Neuer Versuch läuft …");
+    setTimeout(flush, 5000);
+  }
+}
+
+function showSync(text) {
+  el.saveBadge.textContent = text;
+  el.syncStatus.textContent = text;
+}
+
+window.addEventListener("beforeunload", (e) => {
+  if (saving || pending) e.preventDefault();
+});
+
+// Gruppenauswahl
+let groups = [];
+let offline = false;
+
+async function showGroups() {
+  if (!el.groups.open) el.groups.showModal();
+  el.groupList.innerHTML = "";
+  el.btnRetry.hidden = el.btnOffline.hidden = true;
+  el.btnCreate.disabled = true;
+  el.groupsStatus.textContent = "Lade Gruppen …";
+  try {
+    if (!SHEET_URL) throw new Error("Keine Sheet-Adresse in app.js eingetragen");
+    const res = await fetch(`${SHEET_URL}?t=${Date.now()}`);
+    const data = await res.json();
+    if (!data.ok) throw new Error("Antwort ungültig");
+    groups = data.groups; // neueste zuerst
+  } catch (err) {
+    el.groupsStatus.textContent = `Gruppen konnten nicht geladen werden (${err.message}).`;
+    el.btnRetry.hidden = el.btnOffline.hidden = false;
     return;
   }
-  if (el.syncStatus) el.syncStatus.textContent = "Speichere Fortschritt …";
-  try {
-    const payload = {
-      party,
-      session_id: state.session?.session_id || "",
-      last_ending: state.currentNodeId || "",
-      decisions: state.decisions
-    };
-    await fetch(url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    if (el.syncStatus) el.syncStatus.textContent = `Gespeichert für „${party}“.`;
-  } catch (err) {
-    if (el.syncStatus) el.syncStatus.textContent = "Sync fehlgeschlagen (URL prüfen).";
+  el.btnCreate.disabled = false;
+  const names = [...new Set(groups.map((g) => g.party))];
+  el.groupsStatus.textContent = names.length ? "" : "Noch keine Gruppe. Legt unten eure erste an.";
+  names.forEach((name) => {
+    const g = groups.find((x) => x.party === name);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn choice-btn";
+    b.textContent = `${name} (${g.session_id}, ${g.node})`;
+    b.addEventListener("click", () => openGroup(name, g));
+    el.groupList.appendChild(b);
+  });
+}
+
+async function openGroup(name, saved) {
+  const entry = state.sessionsIndex.find((s) => s.id === saved?.session_id) || state.sessionsIndex[0];
+  el.groupsStatus.textContent = "Lade Spielstand …";
+  if (!(await loadSessionByPath(entry.path))) {
+    el.groupsStatus.textContent = "Session konnte nicht geladen werden.";
+    return;
   }
+  state.partyName = name;
+  if (saved) restore(saved);
+  else {
+    save();
+  }
+  el.groups.close();
+}
+
+function restore(saved) {
+  if (!state.session.nodes[saved.node]) return;
+  state.currentNodeId = saved.node;
+  state.decisions = saved.decisions || [];
+  state.playerCount = saved.playerCount || 3;
+  el.playerCount.value = String(state.playerCount);
+  state.progress = saved.progress || [];
+  state.history = saved.history || [];
+  state.challengeRound = saved.round || 1;
+  el.chMessage.textContent = "";
+  renderLog();
+  renderNode(true);
+  showSync(`Gruppe ${state.partyName}: Stand geladen`);
+}
+
+function createGroup() {
+  const name = el.newGroup.value.trim();
+  if (!name || el.btnCreate.disabled) return;
+  if (groups.some((g) => g.party.toLowerCase() === name.toLowerCase())) {
+    el.groupsStatus.textContent = "Diese Gruppe gibt es schon. Tippt oben auf den Namen.";
+    return;
+  }
+  el.newGroup.value = "";
+  openGroup(name);
+}
+
+function addNextSessionButton() {
+  const i = state.sessionsIndex.findIndex((s) => s.id === state.session.session_id);
+  const next = state.sessionsIndex[i + 1];
+  if (!next) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn btn-primary";
+  b.textContent = state.textLang === "en" ? "Continue to next session" : "Weiter zur nächsten Session";
+  b.addEventListener("click", () => switchSession(next.path));
+  el.choices.appendChild(b);
+}
+
+// Jede Gruppe behält pro Session einen eigenen Stand
+async function switchSession(path) {
+  const entry = state.sessionsIndex.find((s) => s.path === path);
+  let saved = null;
+  if (!offline) {
+    if (saving || pending) return showSync("Erst wird noch gespeichert, bitte gleich nochmal.");
+    try {
+      const data = await (await fetch(`${SHEET_URL}?t=${Date.now()}`)).json();
+      saved = data.groups.find((g) => g.party === state.partyName && g.session_id === entry?.id);
+    } catch {
+      return showSync("Session-Wechsel nicht möglich: keine Verbindung.");
+    }
+  }
+  if (!(await loadSessionByPath(path))) return;
+  if (saved) restore(saved);
+  save();
 }
 
 function initSession(sessionData) {
@@ -130,8 +259,6 @@ function initSession(sessionData) {
   state.currentNodeId = sessionData.start_node;
   state.decisions = [];
   updateHeader();
-  el.btnDownloadLog.textContent = `decisions_${(sessionData.session_id || "s01").toLowerCase()}.txt herunterladen`;
-
   renderLog();
   renderNode();
 }
@@ -140,6 +267,17 @@ function updateHeader() {
   if (!state.session) return;
   el.title.textContent = pickLang(state.session, "title") || "Die Wächter des Miriquidi";
   el.subtitle.textContent = pickLang(state.session, "subtitle") || "";
+}
+
+function showImage(path) {
+  const base = path.replace(/\.\w+$/, "");
+  const tries = [path, ...["jpg", "png", "jpeg", "webp", "JPG", "PNG"].map((x) => `${base}.${x}`)];
+  el.nodeImage.onerror = () => {
+    if (tries.length) el.nodeImage.src = tries.shift();
+    else el.mediaBox.hidden = true;
+  };
+  el.mediaBox.hidden = false;
+  el.nodeImage.src = tries.shift();
 }
 
 function renderNode(preserveChallenge = false) {
@@ -162,8 +300,7 @@ function renderNode(preserveChallenge = false) {
   el.nodeText.textContent = pickLang(node, "text");
 
   if (node.image) {
-    el.nodeImage.src = node.image;
-    el.mediaBox.hidden = false;
+    showImage(node.image);
   } else {
     el.mediaBox.hidden = true;
   }
@@ -218,12 +355,16 @@ function renderNode(preserveChallenge = false) {
         state.currentNodeId = opt.next;
         renderNode(false);
       } else {
-        syncPartyProgress(true);
-        downloadLog();
+        renderNode(true);
       }
+      save();
     });
     el.choices.appendChild(btn);
   });
+  if (node.type === "ending" && options.some((o) => state.decisions.includes(o.id))) {
+    el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    addNextSessionButton();
+  }
   if (node.challenge) updateChallengeUI(node.challenge);
   if (!preserveChallenge) window.scrollTo(0, 0);
 }
@@ -273,6 +414,7 @@ function pressKey(key) {
     state.progress[pad.stage] += value;
     state.history.push({ i: pad.stage, value });
     updateChallengeUI(challenge);
+    save();
     return;
   }
   pad.value = key === "del" ? pad.value.slice(0, -1) : (pad.value + key).slice(0, 3);
@@ -323,21 +465,9 @@ function renderLog() {
     el.decisionLog.innerHTML = `<li class="muted">Noch keine Entscheidungen …</li>`;
     return;
   }
-  el.decisionLog.innerHTML = state.decisions.map((id) => `<li>${id}</li>`).join("");
-}
-
-function downloadLog() {
-  const sessionTag = (state.session?.session_id || "s01").toLowerCase();
-  const content = state.decisions.join("\n") + "\n";
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `decisions_${sessionTag}.txt`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  el.decisionLog.replaceChildren(
+    ...state.decisions.map((id) => Object.assign(document.createElement("li"), { textContent: id }))
+  );
 }
 
 // Event bindings
@@ -347,28 +477,34 @@ el.playerCount.addEventListener("change", () => {
   if (node?.type === "challenge" && node.challenge) {
     updateChallengeUI(node.challenge);
   }
+  save();
 });
 
 el.sessionSelect.addEventListener("change", async () => {
   const path = el.sessionSelect.value;
   if (!path) return;
-  await loadSessionByPath(path);
   el.menu.close();
+  await switchSession(path);
 });
 
-el.partyName.value = state.partyName;
-el.partyName.addEventListener("input", () => {
-  state.partyName = el.partyName.value;
-  try { localStorage.setItem("miriquidi-party-name", state.partyName); } catch {}
+el.btnSwitch.addEventListener("click", () => {
+  if (saving || pending) return showSync("Erst wird noch gespeichert, bitte gleich nochmal.");
+  el.menu.close();
+  offline = false;
+  state.partyName = "";
+  showSync("");
+  showGroups();
 });
-
-el.sheetUrl.value = state.sheetUrl;
-el.sheetUrl.addEventListener("input", () => {
-  state.sheetUrl = el.sheetUrl.value;
-  try { localStorage.setItem("miriquidi-sheet-url", state.sheetUrl); } catch {}
+el.btnCreate.addEventListener("click", createGroup);
+el.newGroup.addEventListener("keydown", (e) => e.key === "Enter" && createGroup());
+el.btnRetry.addEventListener("click", showGroups);
+el.btnOffline.addEventListener("click", async () => {
+  offline = true;
+  await loadSessionByPath(state.sessionsIndex[0].path);
+  el.groups.close();
+  showSync("Ohne Speichern");
 });
-
-el.btnSyncParty.addEventListener("click", () => syncPartyProgress(false));
+el.groups.addEventListener("cancel", (e) => e.preventDefault());
 
 el.btnMenu.addEventListener("click", () => el.menu.showModal());
 
@@ -376,6 +512,7 @@ el.btnReset.addEventListener("click", () => {
   if (state.session && confirm("Session wirklich neu starten?")) {
     el.menu.close();
     initSession(state.session);
+    save();
   }
 });
 
@@ -389,6 +526,7 @@ el.btnNextRound.addEventListener("click", () => {
       : `Ende Runde ${state.challengeRound}: ${penalty}`;
   state.challengeRound += 1;
   updateChallengeUI(challenge);
+  save();
 });
 
 el.btnUndo.addEventListener("click", () => {
@@ -397,9 +535,8 @@ el.btnUndo.addEventListener("click", () => {
   if (!challenge || !last) return;
   state.progress[last.i] -= last.value;
   updateChallengeUI(challenge);
+  save();
 });
-
-el.btnDownloadLog.addEventListener("click", downloadLog);
 
 el.textLang.value = state.textLang;
 el.textLang.addEventListener("change", () => {
@@ -409,4 +546,4 @@ el.textLang.addEventListener("change", () => {
   renderNode(true);
 });
 
-loadSessionsIndex();
+loadSessionsIndex().then(showGroups);
