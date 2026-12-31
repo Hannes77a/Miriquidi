@@ -64,7 +64,7 @@ const pickLang = (obj, base, lang = state.textLang) => {
 
 async function loadSessionsIndex() {
   try {
-    const res = await fetch("./sessions/sessions_index.json");
+    const res = await fetch("./sessions/sessions_index.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     state.sessionsIndex = Array.isArray(data.sessions) ? data.sessions : [];
@@ -87,7 +87,7 @@ function renderSessionSelect() {
 
 async function loadSessionByPath(path) {
   try {
-    const res = await fetch(path);
+    const res = await fetch(path, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     initSession(data);
@@ -159,6 +159,8 @@ async function flush() {
 function showSync(text) {
   el.saveBadge.textContent = text;
   el.syncStatus.textContent = text;
+  const note = document.getElementById("next-status");
+  if (note) note.textContent = text;
 }
 
 window.addEventListener("beforeunload", (e) => {
@@ -201,7 +203,7 @@ async function showGroups() {
 }
 
 async function openGroup(name, saved) {
-  const entry = state.sessionsIndex.find((s) => s.id === saved?.session_id) || state.sessionsIndex[0];
+  const entry = sessionEntry(saved?.session_id) || state.sessionsIndex[0];
   el.groupsStatus.textContent = "Lade Spielstand …";
   if (!(await loadSessionByPath(entry.path))) {
     el.groupsStatus.textContent = "Session konnte nicht geladen werden.";
@@ -241,27 +243,51 @@ function createGroup() {
   openGroup(name);
 }
 
-function addNextSessionButton() {
-  const i = state.sessionsIndex.findIndex((s) => s.id === state.session.session_id);
-  const next = state.sessionsIndex[i + 1];
+// Fehlt eine Session in der Liste, wird der Pfad aus der Nummer abgeleitet (S02 -> s02/session_02.json)
+function sessionEntry(id) {
+  const found = state.sessionsIndex.find((s) => s.id === id);
+  if (found) return found;
+  const nr = /^S(\d+)$/.exec(id || "")?.[1];
+  return nr ? { id, path: `./sessions/s${nr}/session_${nr}.json` } : null;
+}
+
+function nextSession() {
+  const nr = Number(state.session.session_id.slice(1)) + 1;
+  return sessionEntry(`S${String(nr).padStart(2, "0")}`);
+}
+
+function addNextSessionButton(endOption) {
+  const next = nextSession();
   if (!next) return;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "btn btn-primary";
   b.textContent = state.textLang === "en" ? "Continue to next session" : "Weiter zur nächsten Session";
-  b.addEventListener("click", () => switchSession(next.path));
-  el.choices.appendChild(b);
+  const note = Object.assign(document.createElement("p"), { id: "next-status", className: "muted" });
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    // Ende noch nicht bestätigt: jetzt ins Log eintragen und speichern
+    if (endOption && !state.decisions.includes(endOption.id)) {
+      state.decisions.push(endOption.id);
+      renderLog();
+      save();
+    }
+    // bis zu 30 Sekunden auf das Speichern warten
+    for (let i = 0; i < 60 && (saving || pending); i++) await new Promise((r) => setTimeout(r, 500));
+    await switchSession(next.path, next.id);
+    b.disabled = false;
+  });
+  el.choices.append(b, note);
 }
 
 // Jede Gruppe behält pro Session einen eigenen Stand
-async function switchSession(path) {
-  const entry = state.sessionsIndex.find((s) => s.path === path);
+async function switchSession(path, id = state.sessionsIndex.find((s) => s.path === path)?.id) {
   let saved = null;
   if (!offline) {
     if (saving || pending) return showSync("Erst wird noch gespeichert, bitte gleich nochmal.");
     try {
       const data = await (await fetch(`${SHEET_URL}?t=${Date.now()}`)).json();
-      saved = data.groups.find((g) => g.party === state.partyName && g.session_id === entry?.id);
+      saved = data.groups.find((g) => g.party === state.partyName && g.session_id === id);
     } catch {
       return showSync("Session-Wechsel nicht möglich: keine Verbindung.");
     }
@@ -378,9 +404,11 @@ function renderNode(preserveChallenge = false) {
     });
     el.choices.appendChild(btn);
   });
-  if (node.type === "ending" && options.some((o) => state.decisions.includes(o.id))) {
-    el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
-    addNextSessionButton();
+  if (node.type === "ending") {
+    if (options.some((o) => state.decisions.includes(o.id))) {
+      el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    }
+    addNextSessionButton(options[0]);
   }
   if (node.challenge) updateChallengeUI(node.challenge);
   if (!preserveChallenge) window.scrollTo(0, 0);
