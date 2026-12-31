@@ -23,6 +23,7 @@ const el = {
   subtitle: document.getElementById("session-subtitle"),
   playerCount: document.getElementById("player-count"),
   sessionSelect: document.getElementById("session-select"),
+  syncStatus: document.getElementById("sync-status"),
   saveBadge: document.getElementById("save-badge"),
   btnSwitch: document.getElementById("btn-switch"),
   groups: document.getElementById("groups"),
