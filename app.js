@@ -1,5 +1,5 @@
 // Hier die /exec-Adresse eurer Google-Apps-Script-Web-App eintragen:
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzkI7fWL0_EubmUtNvIRNa9haGWFJHOREdfjQ_7tyet7ptrGbFVd4LhpxpStTgW9xwLeQ/exec";
 
 const state = {
   sessionsIndex: [],
