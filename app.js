@@ -64,7 +64,7 @@ const pickLang = (obj, base, lang = state.textLang) => {
 
 async function loadSessionsIndex() {
   try {
-    const res = await fetch("./sessions/sessions_index.json", { cache: "no-store" });
+    const res = await fetch("./sessions/sessions_index.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     state.sessionsIndex = Array.isArray(data.sessions) ? data.sessions : [];
@@ -87,7 +87,7 @@ function renderSessionSelect() {
 
 async function loadSessionByPath(path) {
   try {
-    const res = await fetch(path, { cache: "no-store" });
+    const res = await fetch(path);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     initSession(data);
@@ -159,8 +159,6 @@ async function flush() {
 function showSync(text) {
   el.saveBadge.textContent = text;
   el.syncStatus.textContent = text;
-  const note = document.getElementById("next-status");
-  if (note) note.textContent = text;
 }
 
 window.addEventListener("beforeunload", (e) => {
@@ -203,7 +201,7 @@ async function showGroups() {
 }
 
 async function openGroup(name, saved) {
-  const entry = sessionEntry(saved?.session_id) || state.sessionsIndex[0];
+  const entry = state.sessionsIndex.find((s) => s.id === saved?.session_id) || state.sessionsIndex[0];
   el.groupsStatus.textContent = "Lade Spielstand …";
   if (!(await loadSessionByPath(entry.path))) {
     el.groupsStatus.textContent = "Session konnte nicht geladen werden.";
@@ -243,51 +241,27 @@ function createGroup() {
   openGroup(name);
 }
 
-// Fehlt eine Session in der Liste, wird der Pfad aus der Nummer abgeleitet (S02 -> s02/session_02.json)
-function sessionEntry(id) {
-  const found = state.sessionsIndex.find((s) => s.id === id);
-  if (found) return found;
-  const nr = /^S(\d+)$/.exec(id || "")?.[1];
-  return nr ? { id, path: `./sessions/s${nr}/session_${nr}.json` } : null;
-}
-
-function nextSession() {
-  const nr = Number(state.session.session_id.slice(1)) + 1;
-  return sessionEntry(`S${String(nr).padStart(2, "0")}`);
-}
-
-function addNextSessionButton(endOption) {
-  const next = nextSession();
+function addNextSessionButton() {
+  const i = state.sessionsIndex.findIndex((s) => s.id === state.session.session_id);
+  const next = state.sessionsIndex[i + 1];
   if (!next) return;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "btn btn-primary";
   b.textContent = state.textLang === "en" ? "Continue to next session" : "Weiter zur nächsten Session";
-  const note = Object.assign(document.createElement("p"), { id: "next-status", className: "muted" });
-  b.addEventListener("click", async () => {
-    b.disabled = true;
-    // Ende noch nicht bestätigt: jetzt ins Log eintragen und speichern
-    if (endOption && !state.decisions.includes(endOption.id)) {
-      state.decisions.push(endOption.id);
-      renderLog();
-      save();
-    }
-    // bis zu 30 Sekunden auf das Speichern warten
-    for (let i = 0; i < 60 && (saving || pending); i++) await new Promise((r) => setTimeout(r, 500));
-    await switchSession(next.path, next.id);
-    b.disabled = false;
-  });
-  el.choices.append(b, note);
+  b.addEventListener("click", () => switchSession(next.path));
+  el.choices.appendChild(b);
 }
 
 // Jede Gruppe behält pro Session einen eigenen Stand
-async function switchSession(path, id = state.sessionsIndex.find((s) => s.path === path)?.id) {
+async function switchSession(path) {
+  const entry = state.sessionsIndex.find((s) => s.path === path);
   let saved = null;
   if (!offline) {
     if (saving || pending) return showSync("Erst wird noch gespeichert, bitte gleich nochmal.");
     try {
       const data = await (await fetch(`${SHEET_URL}?t=${Date.now()}`)).json();
-      saved = data.groups.find((g) => g.party === state.partyName && g.session_id === id);
+      saved = data.groups.find((g) => g.party === state.partyName && g.session_id === entry?.id);
     } catch {
       return showSync("Session-Wechsel nicht möglich: keine Verbindung.");
     }
@@ -389,7 +363,7 @@ function renderNode(preserveChallenge = false) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn choice-btn";
-    btn.innerHTML = `<span>${pickLang(opt, "label")}</span><span class="choice-id">${opt.id}</span>`;
+    btn.innerHTML = `<span>${node.challenge ? pickLang(opt, "label").replace(/\s*\([^)]*\)\s*$/, "") : pickLang(opt, "label")}</span><span class="choice-id">${opt.id}</span>`;
     if (opt.requires_success) btn.dataset.success = "1";
     btn.addEventListener("click", () => {
       state.decisions.push(opt.id);
@@ -404,17 +378,33 @@ function renderNode(preserveChallenge = false) {
     });
     el.choices.appendChild(btn);
   });
-  if (node.type === "ending") {
-    if (options.some((o) => state.decisions.includes(o.id))) {
-      el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
-    }
-    addNextSessionButton(options[0]);
+  if (node.type === "ending" && options.some((o) => state.decisions.includes(o.id))) {
+    el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    addNextSessionButton();
   }
   if (node.challenge) updateChallengeUI(node.challenge);
   if (!preserveChallenge) window.scrollTo(0, 0);
 }
 
-const targetOf = (stage) => stage.target_per_player * state.playerCount;
+const targetOf = (stage) => stage.target_per_player * 2 * state.playerCount;
+
+// Große Challenges: höhere Werte, weniger Runden, härtere Strafen
+const isBig = (c) => c.stages.reduce((s, x) => s + x.target_per_player, 0) >= 13;
+const maxRounds = (c) => (isBig(c) ? 3 : 4);
+const isWon = (c) => c.stages.every((_, i) => isDone(c, i));
+const isFailed = (c) => !isWon(c) && state.challengeRound > maxRounds(c);
+
+function consequences(c) {
+  const en = state.textLang === "en";
+  const big = isBig(c), n = state.playerCount;
+  const hurt = /Schaden/.test(c.round_penalty_de), x = hurt ? (big ? 3 : 2) : (big ? 2 : 1);
+  const round = hurt
+    ? (en ? `EACH player takes ${x} damage (block possible), ${x * n} in total.` : `JEDER Spieler erleidet ${x} Schaden (Block möglich), zusammen ${x * n}.`)
+    : (en ? `EACH player discards ${x} card(s), ${x * n} in total. Lose 1 HP per missing card.` : `JEDER Spieler wirft ${x} Handkarte(n) ab, zusammen ${x * n}. Pro fehlender Karte 1 Leben verlieren.`);
+  const h = big ? 3 : 2;
+  const fail = en ? `Time is up! EACH player also loses ${h} HP and 1 card.` : `Zeit abgelaufen! JEDER Spieler verliert zusätzlich ${h} Leben und 1 Handkarte.`;
+  return { round, fail };
+}
 const isDone = (challenge, i) => state.progress[i] >= targetOf(challenge.stages[i]);
 const isLocked = (challenge, i) =>
   challenge.mode !== "parallel" && challenge.stages.slice(0, i).some((_, k) => !isDone(challenge, k));
@@ -427,7 +417,7 @@ function buildBarometers(challenge) {
     const fullLabel = pickLang(stage, "label");
     const [skill, action] = fullLabel.split(": ");
     box.innerHTML = `
-      <div class="skill">${skill}</div>
+      <img class="skill-icon" src="icons/${stage.skill}.svg?v=4" alt="${skill}" title="${skill}">
       <div class="action">${action ? `(${action})` : ""}</div>
       <div class="crown">🌳</div>
       <div class="trunk"><div class="sap"></div><span class="climber">${stage.icon || "🐿️"}</span></div>
@@ -490,18 +480,21 @@ function updateChallengeUI(challenge) {
     box.classList.toggle("locked", locked);
     box.querySelector(".plus").disabled = locked || isDone(challenge, i);
   });
-  const won = challenge.stages.every((_, i) => isDone(challenge, i));
-  el.choices.querySelectorAll("[data-success]").forEach((b) => (b.disabled = !won));
-  if (won) {
-    el.chMessage.textContent =
-      state.textLang === "en" ? "Success! Choose how to proceed." : "Geschafft! Wählt, wie es weitergeht.";
-  } else if (
-    el.chMessage.textContent.startsWith("Geschafft") ||
-    el.chMessage.textContent.startsWith("Success")
-  ) {
-    el.chMessage.textContent = "";
-  }
-  el.btnNextRound.disabled = won;
+  const won = isWon(challenge), failed = isFailed(challenge);
+  const max = maxRounds(challenge), en = state.textLang === "en";
+  const cost = consequences(challenge);
+  el.chRound.textContent = `${Math.min(state.challengeRound, max)} / ${max}`;
+  el.chThreat.textContent = `${pickLang(challenge, "threat_label")} · ⏳ ${en ? "Rounds left" : "Verbleibende Runden"}: ${Math.max(0, max - state.challengeRound + 1)}. ${en ? "End of each round" : "Nach jeder Runde"}: ${cost.round}`;
+  el.choices.querySelectorAll("button").forEach((b) => {
+    if (b.dataset.success) { b.hidden = failed; b.disabled = !won; }
+    else b.hidden = !failed;
+  });
+  if (failed) el.barometers.querySelectorAll(".plus").forEach((p) => (p.disabled = true));
+  el.chMessage.textContent = won
+    ? (en ? "Success! Choose how to proceed." : "Geschafft! Wählt, wie es weitergeht.")
+    : failed ? `${cost.round} ${cost.fail}`
+    : state.challengeRound > 1 ? `${en ? "End of round" : "Ende Runde"} ${state.challengeRound - 1}: ${cost.round}` : "";
+  el.btnNextRound.disabled = won || failed;
   el.btnUndo.disabled = state.history.length === 0;
 }
 
@@ -564,11 +557,8 @@ el.btnReset.addEventListener("click", () => {
 el.btnNextRound.addEventListener("click", () => {
   const challenge = state.session?.nodes?.[state.currentNodeId]?.challenge;
   if (!challenge) return;
-  const penalty = pickLang(challenge, "round_penalty");
-  el.chMessage.textContent =
-    state.textLang === "en"
-      ? `End of round ${state.challengeRound}: ${penalty}`
-      : `Ende Runde ${state.challengeRound}: ${penalty}`;
+  if (state.challengeRound === maxRounds(challenge) &&
+      !confirm(state.textLang === "en" ? "End the LAST round?" : "Die LETZTE Runde wirklich beenden?")) return;
   state.challengeRound += 1;
   updateChallengeUI(challenge);
   save();
@@ -592,3 +582,10 @@ el.textLang.addEventListener("change", () => {
 });
 
 loadSessionsIndex().then(showGroups);
+
+// Vollbild
+const btnFull = document.getElementById("btn-full");
+btnFull.hidden = !document.fullscreenEnabled;
+btnFull.addEventListener("click", () =>
+  document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+);
