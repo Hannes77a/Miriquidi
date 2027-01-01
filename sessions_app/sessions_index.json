@@ -1,0 +1,16 @@
+{
+  "sessions": [
+    {
+      "id": "S01",
+      "label_de": "Session 1: Schatten am Alten Grenzweg",
+      "label_en": "Session 1: Shadows on the Old Border Road",
+      "path": "./sessions/s01/session_01.json"
+    },
+    {
+      "id": "S02",
+      "label_de": "Session 2: Der Preis der Wahrheit",
+      "label_en": "Session 2: The Price of Truth",
+      "path": "./sessions/s02/session_02.json"
+    }
+  ]
+}

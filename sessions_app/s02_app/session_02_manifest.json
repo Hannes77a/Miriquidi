@@ -1,0 +1,22 @@
+{
+  "S02_N01_A": "Aufstieg in die Silberkronen: Die steile Strickleiter direkt hinaufsteigen",
+  "S02_N01_B": "Aufstieg in die Silberkronen: Den schmalen Seitenpfad der Botenvögel nehmen",
+  "S02_N02_WIN": "Die schwankende Strickleiter: Gefasst auf der Hauptplattform angekommen",
+  "S02_N02_COST": "Die schwankende Strickleiter (Fail Forward): Keuchend hinaufgelangt (-1 Leben)",
+  "S02_N03_WIN": "Die Rindenplattformen: Von den Boten zur Hauptplattform geleitet",
+  "S02_N03_COST": "Die Rindenplattformen (Fail Forward): Unter lautem Krächzen durchgelassen (-1 Schaden)",
+  "S02_N04_A": "Die Audienz bei Seraphina: Verhandeln und einen Handel aushandeln",
+  "S02_N04_B": "Die Audienz bei Seraphina: Kerrik unauffällig in den hinteren Kronen folgen",
+  "S02_N05_WIN": "Ein Handel auf Augenhöhe: Seraphina nennt Kerriks geheimes Übergabenest",
+  "S02_N05_COST": "Ein Handel auf Augenhöhe (Fail Forward): Halber Hinweis und ein Gefallen offen",
+  "S02_N06_WIN": "Schatten in den Zweigen: Kerrik auf frischer Tat im Übergabenest gestellt",
+  "S02_N06_COST": "Schatten in den Zweigen (Fail Forward): Er flieht ins Nest (-1 Schaden)",
+  "S02_N07_A": "Das doppelte Spiel: Kerrik unter Druck setzen und die Boten ausspielen",
+  "S02_N07_B": "Das doppelte Spiel: Die Nebelkrallen-Boten direkt aufhalten",
+  "S02_N08_WIN": "Preis der Loyalität: Kerrik übergibt die Rolle, Boten fliehen",
+  "S02_N08_FIGHT": "Preis der Loyalität (Ausnahme-Wechsel): Schwere Niederlage, Gefecht beginnt",
+  "S02_N09_WIN": "Sturm im Ausguck: Die Rolle bleibt unversehrt in eurer Hand",
+  "S02_N09_COST": "Sturm im Ausguck (Fail Forward): Boten entkommen mit Abschrift, Warnung gesichert",
+  "S02_E01_END": "Ende E01 (Ein Wort aus den Kronen): Voller Erfolg, Respekt der Silberfedern",
+  "S02_E02_END": "Ende E02 (Geteilte Schatten): Fail-Forward-Abschluss, Warnung für den Süden"
+}

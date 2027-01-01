@@ -1,0 +1,382 @@
+{
+  "session_id": "S02",
+  "title_de": "Die Wächter des Miriquidi",
+  "title_en": "The Guardians of the Miriquidi",
+  "subtitle_de": "Session 2: Der Preis der Wahrheit",
+  "subtitle_en": "Session 2: The Price of Truth",
+  "start_node": "N01",
+  "nodes": {
+    "N01": {
+      "type": "story",
+      "title_de": "Aufstieg in die Silberkronen",
+      "title_en": "Ascent to the Silver Crowns",
+      "text_de": "Hoch über dem Herzland schließen sich die Baumkronen zu einem silbrig schimmernden Dach aus Blättern und Wind. Hier liegen die Nester, Stege und Beobachtungsposten der Silberfedern — der Vögel, die jedes Gerücht des Wurzelreichs aufschnappen und gegen einen Preis weiterverkaufen.\n\nEuer Auftrag führt euch zu Seraphina, der Anführerin der Silberfedern. Sie soll wissen, wer hinter den jüngsten Störungen an den Grenzen steckt. Doch der Aufstieg in die Kronen ist nicht nur hoch und zugig — fremde Gäste werden hier genau beobachtet.\n\nUnten am Fuße einer gewaltigen Buche seht ihr zwei Zugänge: eine steile Strickleiter aus Pflanzenfasern, die direkt zu den oberen Stegen führt — oder einen schmalen Seitenpfad über die Rindenplattformen der Botenvögel.",
+      "text_en": "High above the Heartland, the treetops weave together into a shimmering silver roof of leaves and wind. Here lie the nests, walkways, and lookout posts of the Silverfeathers — the birds who catch every rumor in the Rootrealm and sell it for a price.\n\nYour task brings you to Seraphina, leader of the Silverfeathers. She is said to know who stands behind the recent unrest along the borders. Yet the climb into the canopy is not merely high and windy — outsiders are watched closely here.\n\nAt the foot of a towering beech you spot two approaches: a steep vine-rope ladder leading straight to the upper walkways — or a narrow side path across the messenger birds' bark platforms.",
+      "image": "sessions/s02/n01.png",
+      "choices": [
+        {
+          "id": "S02_N01_A",
+          "label_de": "Die steile Strickleiter direkt hinaufsteigen",
+          "label_en": "Climb straight up the steep rope ladder",
+          "next": "N02"
+        },
+        {
+          "id": "S02_N01_B",
+          "label_de": "Den schmalen Seitenpfad der Botenvögel nehmen",
+          "label_en": "Take the narrow side path of the messenger birds",
+          "next": "N03"
+        }
+      ]
+    },
+    "N02": {
+      "type": "challenge",
+      "title_de": "Die schwankende Strickleiter",
+      "title_en": "The Swaying Rope Ladder",
+      "text_de": "Der Wind drückt die lange Leiter aus geflochtenen Fasern gegen den Stamm. Jede Böe lässt das Holz knarren, während hoch über euch neugierige Elstern jede eurer Bewegungen zählen. Bleibt sicher im Tritt und behaltet den Blick auf die oberen Wachposten.",
+      "text_en": "Wind presses the long braided-fiber ladder against the trunk. Each gust makes the timber creak while curious magpies high above count your every move. Keep your footing steady and watch the upper sentry posts.",
+      "image": "sessions/s02/n02.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Starke Böen & Höhe",
+        "threat_label_en": "Strong Gusts & Height",
+        "round_penalty_de": "Ein zufälliger Spieler wirft 1 Handkarte ab (oder verliert 1 Leben, falls keine Handkarten mehr vorhanden sind).",
+        "round_penalty_en": "One random player discards 1 card from hand (or loses 1 HP if none remain).",
+        "stages": [
+          {
+            "skill": "motion",
+            "label_de": "Bewegung: Sicher nach oben klettern",
+            "label_en": "Motion: Climb safely upward",
+            "icon": "🐿️",
+            "target_per_player": 6
+          },
+          {
+            "skill": "sense",
+            "label_de": "Spürsinn: Wachen & Blickwinkel erfassen",
+            "label_en": "Sense: Read guards & sightlines",
+            "icon": "🦉",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S02_N02_WIN",
+          "label_de": "Gefasst und eindrucksvoll auf der Hauptplattform ankommen",
+          "label_en": "Arrive composed and impressive on the main platform",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S02_N02_COST",
+          "label_de": "Fail Forward: Keuchend hinaufgelangen — euer Ruf leidet leicht (jeder verliert 1 Leben)",
+          "label_en": "Fail Forward: Scramble up breathless — your footing costs you (each loses 1 HP)",
+          "next": "N04"
+        }
+      ]
+    },
+    "N03": {
+      "type": "challenge",
+      "title_de": "Die Rindenplattformen",
+      "title_en": "The Bark Platforms",
+      "text_de": "Zwischen den Seitenästen hängen schmale Stege, vollbeladen mit Briefkapseln, Federn und getrockneten Beeren. Zwei junge Eichelhäher sperren aus Misstrauen den Weg. Ihr müsst gleichzeitig geschickt ausweichen und mit ruhigem Geschick euer Vertrauen beweisen.",
+      "text_en": "Narrow walkways hang between side branches, crowded with message tubes, feathers, and dried berries. Two suspicious young jays block the way. You must slip past gracefully while proving you mean no trouble.",
+      "image": "sessions/s02/n03.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Misstrauische Botenvögel",
+        "threat_label_en": "Suspicious Messenger Birds",
+        "round_penalty_de": "Jeder Spieler wirft 1 Handkarte ab.",
+        "round_penalty_en": "All players discard 1 card from hand.",
+        "stages": [
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Über schmale Stege balancieren",
+            "label_en": "Dexterity: Balance across narrow planks",
+            "icon": "🐭",
+            "target_per_player": 5
+          },
+          {
+            "skill": "charisma",
+            "label_de": "Charisma: Die Eichelhäher beruhigen",
+            "label_en": "Charisma: Calm the jays",
+            "icon": "🐦",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S02_N03_WIN",
+          "label_de": "Von den Boten zur Hauptplattform geleitet werden",
+          "label_en": "Be escorted by the messengers to the main platform",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S02_N03_COST",
+          "label_de": "Fail Forward: Unter Lautem Krächzen durchgelassen (jeder 1 Schaden)",
+          "label_en": "Fail Forward: Let through amid loud squawking (each takes 1 damage)",
+          "next": "N04"
+        }
+      ]
+    },
+    "N04": {
+      "type": "story",
+      "title_de": "Die Audienz bei Seraphina",
+      "title_en": "Audience with Seraphina",
+      "text_de": "In einem weitläufigen Korbgeflecht aus Weidenzweigen empfängt euch Seraphina. Ihr Gefieder schimmert bläulich-silbern im Morgenlicht. Sie bietet euch keinen Trunk an — nur ein höfliches, scharfes Lächeln.\n\n„Wahrheit, liebe Waldwache, ist das einzige Gut, das teurer wird, je mehr man es teilt“, sagt sie ruhig. „Ja, jemand kauft seit Wochen heimlich Informationen über Lieferungen, Grenzwege und alte Verträge. Doch ich verkaufe keine Namen umsonst.“\n\nPlötzlich bemerkt ihr weiter hinten eine schwarze Krähe — Kerrik —, der unauffällig eine verschlossene Pergamentrolle in eine hohle Zweigröhre schiebt und dabei nervös zu euch herüberblickt.\n\nWollt ihr Seraphina offen durch geschickte Verhandlung um eine Spur bitten — oder heimlich dem verdächtigen Kurier Kerrik in den Schatten der Kronen folgen?",
+      "text_en": "In a spacious pavilion woven from willow twigs, Seraphina receives you. Her plumage shimmers silver-blue in the morning light. She offers no drink — only a polite, razor-sharp smile.\n\n'Truth, dear Forest Watch, is the only commodity that grows more expensive the more it is shared,' she says calmly. 'Yes, someone has spent weeks quietly buying information on shipments, border roads, and old treaties. Yet I do not give away names for free.'\n\nSuddenly, further back, you spot a black crow — Kerrik — discreetly slipping a sealed parchment tube into a hollow branch while glancing nervously in your direction.\n\nWill you negotiate directly with Seraphina for a lead — or quietly slip after the suspicious courier Kerrik into the canopy shadows?",
+      "image": "sessions/s02/n04.png",
+      "choices": [
+        {
+          "id": "S02_N04_A",
+          "label_de": "Mit Seraphina verhandeln und einen Handel aushandeln",
+          "label_en": "Negotiate with Seraphina and strike a bargain",
+          "next": "N05"
+        },
+        {
+          "id": "S02_N04_B",
+          "label_de": "Kerrik unauffällig in den hinteren Kronenbereich folgen",
+          "label_en": "Quietly follow Kerrik into the rear canopy",
+          "next": "N06"
+        }
+      ]
+    },
+    "N05": {
+      "type": "challenge",
+      "title_de": "Ein Handel auf Augenhöhe",
+      "title_en": "A Bargain Between Equals",
+      "text_de": "Seraphina spielt mit jeder Formulierung wie mit einem geschliffenen Messer. Ihr müsst ihr zeigen, dass die Waldwache mehr bietet als leere Bitten — und genau heraushören, was sie verschweigt.",
+      "text_en": "Seraphina handles every phrase like a honed blade. You must show her that the Forest Watch brings more than empty pleas — and listen closely for what she leaves unsaid.",
+      "image": "sessions/s02/n05.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Seraphinas Scharfsinn",
+        "threat_label_en": "Seraphina's Sharp Wit",
+        "round_penalty_de": "Jeder Spieler wirft 1 Handkarte ab.",
+        "round_penalty_en": "Each player discards 1 card from hand.",
+        "stages": [
+          {
+            "skill": "charisma",
+            "label_de": "Charisma: Ein faires Angebot durchsetzen",
+            "label_en": "Charisma: Secure a fair deal",
+            "icon": "🐦",
+            "target_per_player": 7
+          },
+          {
+            "skill": "sense",
+            "label_de": "Spürsinn: Ihre Andeutungen durchschauen",
+            "label_en": "Sense: Read between her lines",
+            "icon": "🦉",
+            "target_per_player": 4
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S02_N05_WIN",
+          "label_de": "Seraphina nennt euch Kerriks geheimes Übergabenest",
+          "label_en": "Seraphina reveals Kerrik's secret drop nest",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S02_N05_COST",
+          "label_de": "Fail Forward: Ihr erhaltet nur einen halben Hinweis — und schuldet ihr einen Gefallen",
+          "label_en": "Fail Forward: You get only half a clue — and owe her a future favor",
+          "next": "N07"
+        }
+      ]
+    },
+    "N06": {
+      "type": "challenge",
+      "title_de": "Schatten in den Zweigen",
+      "title_en": "Shadows in the Branches",
+      "text_de": "Kerrik springt geschickt von Ast zu Ast, stets wachsam, ob ihm jemand folgt. Jeder knackende Zweig könnte euch verraten. Ihr müsst lautlos hinterhergleiten und den Moment abpassen, in dem er die Rolle versteckt.",
+      "text_en": "Kerrik hops swiftly from branch to branch, constantly checking if anyone follows. Every snapping twig could give you away. Slip silently behind him and catch the moment he hides the tube.",
+      "image": "sessions/s02/n06.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Wachsame Krähenaugen",
+        "threat_label_en": "Watchful Crow Eyes",
+        "round_penalty_de": "Ein zufälliger Spieler erleidet 2 Schaden (Block möglich) oder wirft 1 Handkarte ab.",
+        "round_penalty_en": "One random player takes 2 damage (Block possible) or discards 1 card.",
+        "stages": [
+          {
+            "skill": "finesse",
+            "label_de": "Finesse: Unbemerkt folgen",
+            "label_en": "Finesse: Follow unseen",
+            "icon": "🦊",
+            "target_per_player": 6
+          },
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Das Versteck lautlos öffnen",
+            "label_en": "Dexterity: Open the hiding spot silently",
+            "icon": "🦝",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S02_N06_WIN",
+          "label_de": "Kerrik auf frischer Tat im Übergabenest stellen",
+          "label_en": "Catch Kerrik red-handed at the drop nest",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S02_N06_COST",
+          "label_de": "Fail Forward: Er bemerkt euch und flieht ins Nest (jeder 1 Schaden)",
+          "label_en": "Fail Forward: He spots you and bolts to the nest (each takes 1 damage)",
+          "next": "N07"
+        }
+      ]
+    },
+    "N07": {
+      "type": "story",
+      "title_de": "Das doppelte Spiel",
+      "title_en": "The Double Game",
+      "text_de": "Am äußersten Rand der Silberkronen, in einem windgepeitschten Beobachtungsnest, findet ihr Kerrik — und nicht nur ihn. Zwei dunkel gekleidete Marder-Boten erwarten bereits seine Übergabe: Kontaktleute der Nebelkrallen.\n\n„Es war nur Geschäft!“, krächzt Kerrik panisch, als er euch erkennt. „Die Zahlen sollten niemals einen offenen Krieg auslösen — nur den Preis hochtreiben!“\n\nDie beiden Nebelkrallen-Boten fackeln nicht lange: Sie schnappen nach der versiegelten Rolle mit den Routen des Wurzelreichs. Wenn sie damit entkommen, weiß der Graue genau, wann die nächste Lieferung schutzlos ist.\n\nWollt ihr Kerrik rasch zur Zusammenarbeit bewegen, damit er die Boten selbst aufhält — oder stürzt ihr euch direkt ins Getümmel, um die Rolle mit eigener Kraft zu sichern?",
+      "text_en": "At the outer edge of the Silver Crowns, inside a windswept lookout nest, you find Kerrik — and he is not alone. Two dark-cloaked marten couriers already wait for his handoff: agents of the Mistclaws.\n\n'It was only business!' Kerrik croaks in panic as he recognizes you. 'The schedules were never meant to spark an open war — only to drive up the price!'\n\nThe two Mistclaw couriers waste no time: they lunge for the sealed tube holding the Rootrealm's supply routes. If they escape with it, the Gray One will know exactly when the next shipment travels unguarded.\n\nDo you pressure Kerrik to turn on his buyers and tip the scales — or plunge straight into the fray to seize the tube yourselves?",
+      "image": "sessions/s02/n07.png",
+      "choices": [
+        {
+          "id": "S02_N07_A",
+          "label_de": "Kerrik unter Druck setzen und die Boten ausspielen",
+          "label_en": "Pressure Kerrik and outplay the couriers",
+          "next": "N08"
+        },
+        {
+          "id": "S02_N07_B",
+          "label_de": "Die Nebelkrallen-Boten direkt aufhalten",
+          "label_en": "Intercept the Mistclaw couriers directly",
+          "next": "N09"
+        }
+      ]
+    },
+    "N08": {
+      "type": "challenge",
+      "title_de": "Preis der Loyalität",
+      "title_en": "The Price of Loyalty",
+      "text_de": "Der Wind peitscht durch das Nest. Kerrik schwankt zwischen Angst vor Seraphina und Angst vor den Nebelkrallen. Überzeugt ihn blitzschnell — und haltet gleichzeitig die Boten mit List in Schach.",
+      "text_en": "Wind whips across the nest. Kerrik wavers between fear of Seraphina and fear of the Mistclaws. Sway him quickly while keeping the couriers off balance.",
+      "image": "sessions/s02/n08.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Verzweifelte Fluchtversuche",
+        "threat_label_en": "Desperate Escape Attempts",
+        "round_penalty_de": "Jeder Spieler erleidet 1 Schaden (Block möglich) oder wirft 1 Handkarte ab.",
+        "round_penalty_en": "Each player takes 1 damage (Block possible) or discards 1 card.",
+        "stages": [
+          {
+            "skill": "charisma",
+            "label_de": "Charisma: Kerrik zum Umdenken bringen",
+            "label_en": "Charisma: Turn Kerrik around",
+            "icon": "🐦",
+            "target_per_player": 8
+          },
+          {
+            "skill": "finesse",
+            "label_de": "Finesse: Die Boten ablenken",
+            "label_en": "Finesse: Distract the couriers",
+            "icon": "🦊",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S02_N08_WIN",
+          "label_de": "Kerrik übergibt die Rolle — die Boten fliehen mit leeren Pfoten",
+          "label_en": "Kerrik hands over the tube — the couriers flee empty-pawed",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S02_N08_FIGHT",
+          "label_de": "Schwere Niederlage: Die Boten greifen sofort an (einmaliger Wechsel ins Gefecht)",
+          "label_en": "Severe failure: The couriers attack immediately (rare switch into combat)",
+          "next": "N09"
+        }
+      ]
+    },
+    "N09": {
+      "type": "challenge",
+      "title_de": "Sturm im Ausguck",
+      "title_en": "Storm at the Lookout",
+      "text_de": "Zweige krachen, als die Nebelkrallen-Boten über den Rand des Nests vorpreschen. Schützt die schmale Brücke, reißt die versiegelte Rolle an euch und drängt die Eindringlinge zurück!",
+      "text_en": "Branches crack as the Mistclaw couriers surge across the rim of the nest. Hold the narrow bridge, seize the sealed tube, and drive the intruders back!",
+      "image": "sessions/s02/n09.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Nebelkrallen-Boten",
+        "threat_label_en": "Mistclaw Couriers",
+        "round_penalty_de": "Angriff: Jeder Spieler erleidet 2 Schaden (Block möglich).",
+        "round_penalty_en": "Attack: Each player suffers 2 damage (Block possible).",
+        "stages": [
+          {
+            "skill": "strength",
+            "label_de": "Stärke: Die Boten zurückdrängen",
+            "label_en": "Strength: Drive the couriers back",
+            "icon": "🦡",
+            "target_per_player": 9
+          },
+          {
+            "skill": "motion",
+            "label_de": "Bewegung: Die Rolle im Wind sichern",
+            "label_en": "Motion: Secure the tube in the wind",
+            "icon": "🐿️",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S02_N09_WIN",
+          "label_de": "Die Rolle bleibt unversehrt in eurer Hand",
+          "label_en": "The sealed tube stays safe in your hands",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S02_N09_COST",
+          "label_de": "Fail Forward: Die Boten entkommen mit einer Abschrift, doch die Warnung ist gesichert",
+          "label_en": "Fail Forward: The couriers escape with a copy, yet your warning is secured",
+          "next": "E02"
+        }
+      ]
+    },
+    "E01": {
+      "type": "ending",
+      "title_de": "Ein Wort aus den Kronen",
+      "title_en": "A Word from the Canopy",
+      "text_de": "Seraphina betrachtet die unversehrte Pergamentrolle lange. Zum ersten Mal verliert ihr Lächeln die kühle Distanz. „Die Waldwache ist zuverlässiger, als die Gerüchte behaupten“, sagt sie leise. „Merkt euch eins: Nicht jeder, der Informationen kauft, will sie selbst nutzen. Haltet die Augen im Süden offen — am Spiegelteich braut sich etwas zusammen.“\n\nIhr steigt zurück hinab ins Herzland — mit einer wichtigen Warnung und dem ersten brüchigen Respekt der Silberfedern.\n\nVerteilt nun die Belohnungskarten dieser Session an eure Charaktere und speichert euer Entscheidungs-Log.",
+      "text_en": "Seraphina studies the intact parchment tube for a long moment. For the first time, her smile loses its cool distance. 'The Forest Watch is more reliable than rumor claims,' she says softly. 'Remember one thing: not everyone who buys secrets intends to use them personally. Keep your eyes on the south — something is brewing at the Mirror Pond.'\n\nYou descend back into the Heartland carrying an urgent warning and the first fragile respect of the Silverfeathers.\n\nNow distribute this session's reward cards to your characters and save your decision log.",
+      "image": "sessions/s02/e01.png",
+      "choices": [
+        {
+          "id": "S02_E01_END",
+          "label_de": "Session beenden und Log speichern",
+          "label_en": "End session and save log"
+        }
+      ]
+    },
+    "E02": {
+      "type": "ending",
+      "title_de": "Geteilte Schatten",
+      "title_en": "Shared Shadows",
+      "text_de": "Als die Nebelkrallen in der Tiefe verschwinden, herrscht Stille über den Silberkronen. Ein Teil der Pläne ist entkommen — doch ihr wisst nun sicher, dass eine unsichtbare Hand im Hintergrund die Fäden zieht. Seraphina lässt euch dennoch ziehen mit einer kurzen, ernsten Mahnung: „Schaut nach Süden zum Spiegelteich, bevor es dort zu spät ist.“\n\nVerteilt nun die Belohnungskarten dieser Session an eure Charaktere und speichert euer Entscheidungs-Log.",
+      "text_en": "As the Mistclaws vanish into the depths below, silence settles over the Silver Crowns. Part of the plans escaped — yet you now know for certain that an unseen hand pulls the strings behind the scenes. Seraphina lets you leave with one brief, grave warning: 'Look south to the Mirror Pond before it is too late.'\n\nNow distribute this session's reward cards to your characters and save your decision log.",
+      "image": "sessions/s02/e02.png",
+      "choices": [
+        {
+          "id": "S02_E02_END",
+          "label_de": "Session beenden und Log speichern",
+          "label_en": "End session and save log"
+        }
+      ]
+    }
+  }
+}
