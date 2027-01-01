@@ -62,17 +62,35 @@ const pickLang = (obj, base, lang = state.textLang) => {
   return obj[`${base}_de`] || obj[base] || obj[`${base}_en`] || "";
 };
 
+// Ordner: sessions_app/sessions_index.json, sessions_app/s01_app/, sessions_app/s01_pics/ usw.
+const SESSIONS = "./sessions_app";
+const fileName = (path) => path.split("/").pop();
+
 async function loadSessionsIndex() {
+  let list = [];
   try {
-    const res = await fetch("./sessions/sessions_index.json");
+    const res = await fetch(`${SESSIONS}/sessions_index.json`, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    state.sessionsIndex = Array.isArray(data.sessions) ? data.sessions : [];
-    renderSessionSelect();
+    list = (await res.json()).sessions || [];
   } catch (err) {
-    state.sessionsIndex = [{ id: "S01", label_de: "Session 1", path: "./sessions/s01/session_01.json" }];
-    renderSessionSelect();
+    console.warn("sessions_index.json nicht lesbar:", err);
   }
+  const sessions = list.map((s) => {
+    const num = s.id.slice(1);
+    return { ...s, path: `${SESSIONS}/s${num}_app/${s.path ? fileName(s.path) : `session_${num}.json`}` };
+  });
+  // Sessions, die im Index fehlen, anhand der Ordner finden
+  for (let n = 1; n <= 20; n++) {
+    const num = String(n).padStart(2, "0");
+    if (sessions.some((s) => s.id === `S${num}`)) continue;
+    const path = `${SESSIONS}/s${num}_app/session_${num}.json`;
+    const res = await fetch(path, { cache: "no-store" }).catch(() => null);
+    if (!res?.ok) break;
+    sessions.push({ id: `S${num}`, label_de: `Session ${n}`, path });
+  }
+  if (!sessions.length) sessions.push({ id: "S01", label_de: "Session 1", path: `${SESSIONS}/s01_app/session_01.json` });
+  state.sessionsIndex = sessions.sort((a, b) => a.id.localeCompare(b.id));
+  renderSessionSelect();
 }
 
 function renderSessionSelect() {
@@ -317,7 +335,7 @@ function renderNode(preserveChallenge = false) {
   el.nodeText.textContent = pickLang(node, "text");
 
   if (node.image) {
-    showImage(node.image);
+    showImage(`${SESSIONS}/${state.session.session_id.toLowerCase()}_pics/${fileName(node.image)}`);
   } else {
     el.mediaBox.hidden = true;
   }
@@ -368,7 +386,7 @@ function renderNode(preserveChallenge = false) {
     btn.addEventListener("click", () => {
       state.decisions.push(opt.id);
       renderLog();
-      if (opt.next) {
+      if (opt.next && state.session.nodes[opt.next]) {
         state.currentNodeId = opt.next;
         renderNode(false);
       } else {
@@ -378,7 +396,9 @@ function renderNode(preserveChallenge = false) {
     });
     el.choices.appendChild(btn);
   });
-  if (node.type === "ending" && options.some((o) => state.decisions.includes(o.id))) {
+  // Ende der Session: Finale-Knoten oder keine Auswahl führt zu einem weiteren Knoten
+  const isEnd = node.type === "ending" || (!node.challenge && options.every((o) => !state.session.nodes[o.next]));
+  if (isEnd && (!options.length || options.some((o) => state.decisions.includes(o.id)))) {
     el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
     addNextSessionButton();
   }
@@ -589,3 +609,27 @@ btnFull.hidden = !document.fullscreenEnabled;
 btnFull.addEventListener("click", () =>
   document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
 );
+
+// Bild antippen: Vollbild, erneut antippen: zurück
+const viewer = document.createElement("dialog");
+viewer.className = "viewer";
+const viewerImg = viewer.appendChild(document.createElement("img"));
+document.body.appendChild(viewer);
+let viewerEnteredFullscreen = false;
+
+el.nodeImage.addEventListener("click", async () => {
+  viewerImg.src = el.nodeImage.src;
+  viewerImg.alt = el.nodeImage.alt;
+  viewerEnteredFullscreen = false;
+  if (document.fullscreenEnabled && !document.fullscreenElement) {
+    try {
+      await document.documentElement.requestFullscreen();
+      viewerEnteredFullscreen = true;
+    } catch {}
+  }
+  viewer.showModal();
+});
+viewer.addEventListener("click", () => viewer.close());
+viewer.addEventListener("close", () => {
+  if (viewerEnteredFullscreen && document.fullscreenElement) document.exitFullscreen();
+});
