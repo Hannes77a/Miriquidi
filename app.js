@@ -11,7 +11,8 @@ const state = {
   history: [],
   challengeRound: 1,
   textLang: "de",
-  partyName: ""
+  partyName: "",
+  finished: new Set() // abgeschlossene Sessions der Gruppe, schalten die nächste frei
 };
 
 try {
@@ -56,7 +57,10 @@ const el = {
   decisionLog: document.getElementById("decision-log")
 };
 
-const pickLang = (obj, base, lang = state.textLang) => {
+// Gespeichert wird automatisch, daher alte Hinweise aufs Speichern ausblenden
+const SAVE_HINTS = / und Log speichern| and save log| und speichert euer Entscheidungs-Log| and save your decision log/g;
+const pickLang = (obj, base) => rawLang(obj, base).replace(SAVE_HINTS, "");
+const rawLang = (obj, base, lang = state.textLang) => {
   if (!obj) return "";
   if (lang === "en") return obj[`${base}_en`] || obj[base] || obj[`${base}_de`] || "";
   return obj[`${base}_de`] || obj[base] || obj[`${base}_en`] || "";
@@ -93,13 +97,43 @@ async function loadSessionsIndex() {
   renderSessionSelect();
 }
 
+const isUnlocked = (i) => i === 0 || state.finished.has(state.sessionsIndex[i - 1].id);
+
+// Finale-Knoten (oder keine Auswahl führt weiter) und die Abschluss-Wahl ist getroffen
+function isFinished(session, nodeId, decisions) {
+  const node = session.nodes[nodeId];
+  if (!node) return false;
+  const options = node.choices || node.outcomes || [];
+  const isEnd = node.type === "ending" || (!node.challenge && options.every((o) => !session.nodes[o.next]));
+  return isEnd && (!options.length || options.some((o) => decisions.includes(o.id)));
+}
+
+// Aus den Spielständen einer Gruppe ermitteln, was sie abgeschlossen hat
+async function findFinished(records) {
+  const done = new Set();
+  for (const r of records) {
+    if (r.done) {
+      done.add(r.session_id);
+      continue;
+    }
+    // Ältere Spielstände ohne "done": anhand der Session-Datei prüfen
+    const entry = state.sessionsIndex.find((s) => s.id === r.session_id);
+    if (!entry) continue;
+    const session = await (await fetch(entry.path)).json().catch(() => null);
+    if (session && isFinished(session, r.node, r.decisions || [])) done.add(r.session_id);
+  }
+  return done;
+}
+
 function renderSessionSelect() {
   if (!el.sessionSelect) return;
   const currentId = state.session?.session_id;
   el.sessionSelect.innerHTML = "";
-  state.sessionsIndex.forEach((s) => {
+  state.sessionsIndex.forEach((s, i) => {
     const label = state.textLang === "en" ? s.label_en || s.label_de : s.label_de || s.label_en;
-    el.sessionSelect.add(new Option(label, s.path, false, s.id === currentId));
+    const option = new Option(isUnlocked(i) ? label : `🔒 ${label}`, s.path, false, s.id === currentId);
+    option.disabled = !isUnlocked(i);
+    el.sessionSelect.add(option);
   });
 }
 
@@ -134,7 +168,8 @@ function save() {
     playerCount: state.playerCount,
     progress: [...state.progress],
     history: [...state.history],
-    round: state.challengeRound
+    round: state.challengeRound,
+    done: state.finished.has(state.session.session_id) // bleibt auch nach "Neu starten"
   };
   flush();
 }
@@ -219,8 +254,18 @@ async function showGroups() {
 }
 
 async function openGroup(name, saved) {
-  const entry = state.sessionsIndex.find((s) => s.id === saved?.session_id) || state.sessionsIndex[0];
   el.groupsStatus.textContent = "Lade Spielstand …";
+  const records = groups.filter((g) => g.party === name);
+  try {
+    state.finished = await findFinished(records);
+  } catch {
+    el.groupsStatus.textContent = "Spielstand konnte nicht geprüft werden. Bitte nochmal antippen.";
+    return;
+  }
+  // Neuester Stand einer freigeschalteten Session
+  const unlocked = state.sessionsIndex.filter((_, i) => isUnlocked(i));
+  saved = records.find((r) => unlocked.some((s) => s.id === r.session_id));
+  const entry = unlocked.find((s) => s.id === saved?.session_id) || unlocked[0];
   if (!(await loadSessionByPath(entry.path))) {
     el.groupsStatus.textContent = "Session konnte nicht geladen werden.";
     return;
@@ -396,9 +441,9 @@ function renderNode(preserveChallenge = false) {
     });
     el.choices.appendChild(btn);
   });
-  // Ende der Session: Finale-Knoten oder keine Auswahl führt zu einem weiteren Knoten
-  const isEnd = node.type === "ending" || (!node.challenge && options.every((o) => !state.session.nodes[o.next]));
-  if (isEnd && (!options.length || options.some((o) => state.decisions.includes(o.id)))) {
+  if (isFinished(state.session, state.currentNodeId, state.decisions)) {
+    state.finished.add(state.session.session_id);
+    renderSessionSelect();
     el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
     addNextSessionButton();
   }
@@ -558,6 +603,7 @@ el.newGroup.addEventListener("keydown", (e) => e.key === "Enter" && createGroup(
 el.btnRetry.addEventListener("click", showGroups);
 el.btnOffline.addEventListener("click", async () => {
   offline = true;
+  state.finished = new Set();
   await loadSessionByPath(state.sessionsIndex[0].path);
   el.groups.close();
   showSync("Ohne Speichern");
