@@ -11,6 +11,18 @@
       "label_de": "Session 2: Der Preis der Wahrheit",
       "label_en": "Session 2: The Price of Truth",
       "path": "./sessions/s02/session_02.json"
+    },
+    {
+      "id": "S03",
+      "label_de": "Session 3: Wasser auf die Mühlen",
+      "label_en": "Session 3: Grist for the Mill",
+      "path": "./sessions_app/s03_app/session_03.json"
+    },
+    {
+      "id": "S04",
+      "label_de": "Session 4: Der Preis der Abgaben",
+      "label_en": "Session 4: The Price of Tribute",
+      "path": "./sessions_app/s04_app/session_04.json"
     }
   ]
 }

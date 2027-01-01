@@ -1,0 +1,22 @@
+{
+  "S04_N01_A": "Zoll auf den Farnwiesen: Heimlich ins Zeltlager schleichen und das Abgabenbuch prüfen",
+  "S04_N01_B": "Zoll auf den Farnwiesen: Offen vor der Heuwagen-Barrikade eine Zählung einfordern",
+  "S04_N02_WIN": "Das versiegelte Abgabenbuch: Geheime Nebenliste mit dem Kürzel des Grauen abgeschrieben",
+  "S04_N02_COST": "Das versiegelte Abgabenbuch (Fail Forward): Im letzten Moment geflohen (-1 Leben)",
+  "S04_N03_WIN": "Die Heuwagen-Barrikade: Unteroffizier weicht zurück, Abfahrt verschoben",
+  "S04_N03_COST": "Die Heuwagen-Barrikade (Fail Forward): Kurzes Handgemenge (-1 Handkarte)",
+  "S04_N04_A": "Die Überläuferin im Farn: Nessa in der Hohleiche verstecken und Späher ablenken",
+  "S04_N04_B": "Die Überläuferin im Farn: Bei Meisterin Brunna um eine sichere Mitfahrt verhandeln",
+  "S04_N05_WIN": "Fährten im Abendtau: Späher rennen zum Bachufer und verlieren die Fährte",
+  "S04_N05_COST": "Fährten im Abendtau (Fail Forward): Wache streift das Versteck (-1 Leben)",
+  "S04_N06_WIN": "Der Steinbruch-Kontrakt: Brunna gewährt versteckten Platz unter Kalksäcken",
+  "S04_N06_COST": "Der Steinbruch-Kontrakt (Fail Forward): Nur knappe Warnung (-1 Handkarte)",
+  "S04_N07_A": "Fackeln am Grenzpfad: Nessa über den Nebelgrat zu Lysa und Aldric bringen",
+  "S04_N07_B": "Fackeln am Grenzpfad: Den falschen Abgabenwagen im Morgennebel abfangen",
+  "S04_N08_WIN": "Flucht über den Nebelgrat: Nessa erreicht sicher den Eichenbund",
+  "S04_N08_COST": "Flucht über den Nebelgrat (Fail Forward): Erschöpft entkommen, Spuren bleiben",
+  "S04_N09_WIN": "Der falsche Abgabenwagen: Beweis mit dem Siegel des Grauen gesichert",
+  "S04_N09_COST": "Der falsche Abgabenwagen (Fail Forward): Nur abgerissener Frachtbrief gesichert",
+  "S04_E01_END": "Ende E01 (Stimmen im Nebel): Voller Erfolg, Beweise gegen Krag und den Grauen liegen vor",
+  "S04_E02_END": "Ende E02 (Der Preis des Schweigens): Fail-Forward-Abschluss, Nessas Warnung überlebt"
+}

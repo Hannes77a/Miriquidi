@@ -1,0 +1,22 @@
+{
+  "S03_N01_A": "Am Ufer des Spiegelteichs: Über die überschwemmten Steine zu Flussmeister Orwin eilen",
+  "S03_N01_B": "Am Ufer des Spiegelteichs: Den blockierten Mühlgraben zu Hauptmann Grimbart entlanggehen",
+  "S03_N02_WIN": "Die überschwemmten Steine: Trockenen Fußes bei Flussmeister Orwin eingetroffen",
+  "S03_N02_COST": "Die überschwemmten Steine (Fail Forward): Durchtränkt angekommen (-1 Leben)",
+  "S03_N03_WIN": "Der blockierte Mühlgraben: Graben geräumt, Hauptmann Grimbart beeindruckt",
+  "S03_N03_COST": "Der blockierte Mühlgraben (Fail Forward): Unter Knirschen durchgebrochen (-1 Handkarte)",
+  "S03_N04_A": "Zwei Lager, eine Lüge: Beweise sofort auf der Brücke vorlegen",
+  "S03_N04_B": "Zwei Lager, eine Lüge: Heimlich zur alten Schleuse schleichen",
+  "S03_N05_WIN": "Das Urteil an der Brücke: Orwin und Grimbart senken die Waffen",
+  "S03_N05_COST": "Das Urteil an der Brücke (Fail Forward): Brüchige Waffenruhe (-1 Leben)",
+  "S03_N06_WIN": "Schatten an der Schleuse: Saboteur enttarnt, versiegelter Zettel gesichert",
+  "S03_N06_COST": "Schatten an der Schleuse (Fail Forward): Gestalt entkommt, Werkzeug zurückgelassen (-1 Schaden)",
+  "S03_N07_A": "Die Flutwelle: Hauptschleuse gemeinsam abstützen und beide Lager retten",
+  "S03_N07_B": "Die Flutwelle: Saboteure durch das Schilf jagen und Geheimbefehl sichern",
+  "S03_N08_WIN": "Das brechende Wehr: Das Wehr hält, beide Fraktionen jubeln",
+  "S03_N08_COST": "Das brechende Wehr (Fail Forward): Damm hält knapp, Ufer überspült",
+  "S03_N09_WIN": "Jagd durch das Schilf: Befehl des Grauen unversehrt gesichert",
+  "S03_N09_COST": "Jagd durch das Schilf (Fail Forward): Bote entkommt, Siegel entrissen",
+  "S03_E01_END": "Ende E01 (Ruhiges Wasser): Akt-I-Höhepunkt voller Erfolg, Name 'Der Graue' aufgedeckt",
+  "S03_E02_END": "Ende E02 (Trübe Strömung): Fail-Forward-Abschluss, Krieg knapp verhindert"
+}

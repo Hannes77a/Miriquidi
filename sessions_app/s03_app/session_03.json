@@ -1,0 +1,372 @@
+{
+  "session_id": "S03",
+  "title_de": "Die Wächter des Miriquidi",
+  "title_en": "The Guardians of the Miriquidi",
+  "subtitle_de": "Session 3: Wasser auf die Mühlen",
+  "subtitle_en": "Session 3: Grist for the Mill",
+  "start_node": "N01",
+  "nodes": {
+    "N01": {
+      "type": "story",
+      "title_de": "Am Ufer des Spiegelteichs",
+      "title_en": "At the Shore of Mirrorpond",
+      "text_de": "Der Spiegelteich liegt normalerweise so still wie geschliffenes Glas, doch heute gurgelt und schäumt das Wasser. Ein hölzernes Wehr ist in der Nacht halb eingerissen worden. Auf der Westseite stehen die Bachläufer unter Flussmeister Orwin mit aufgestellten Flossen und nassen Stäben; am Ostufer marschieren die Dornenschilde unter Hauptmann Grimbart auf und klopfen mit Eichelkappen-Helmen gegen ihre Kronkorken-Schilde.\n\nBeide Seiten werfen sich Sabotage vor. Noch hält eine alte Steinbrücke die Gruppen auseinander — aber nur so lange, bis der erste Stein fliegt.\n\nIhr könnt entweder über die überschwemmten Trittsteine zu Flussmeister Orwin eilen oder den blockierten Mühlgraben entlang zu Hauptmann Grimbart vorstoßen.",
+      "text_en": "Mirrorpond usually lies as still as polished glass, yet today the water churns and foams. A wooden weir was half torn open during the night. On the west bank stand the Streamrunners under Rivermaster Orwin with raised fins and wet staves; on the east bank the Thornshields march under Captain Grimbart, knocking acorn-cap helms against bottlecap shields.\n\nBoth sides accuse the other of sabotage. For now an old stone bridge keeps them apart — but only until the first stone flies.\n\nYou can either hurry across the flooded stepping stones to Rivermaster Orwin or press along the blocked millrace toward Captain Grimbart.",
+      "image": "sessions_app/s03_pics/n01.png",
+      "choices": [
+        {
+          "id": "S03_N01_A",
+          "label_de": "Über die überschwemmten Steine zu Flussmeister Orwin eilen",
+          "label_en": "Hurry across the flooded stones to Rivermaster Orwin",
+          "next": "N02"
+        },
+        {
+          "id": "S03_N01_B",
+          "label_de": "Den blockierten Mühlgraben zu Hauptmann Grimbart entlanggehen",
+          "label_en": "Follow the blocked millrace toward Captain Grimbart",
+          "next": "N03"
+        }
+      ]
+    },
+    "N02": {
+      "type": "challenge",
+      "title_de": "Die überschwemmten Steine",
+      "title_en": "The Flooded Stepping Stones",
+      "text_de": "Eiskaltes Wasser schießt über die bemoosten Steine im Uferbereich. Rutschige Algen, wirbelnde Äste und der Lärm des Wehres machen jeden Schritt riskant. Nur wer die Strömung richtig liest und geschickt springt, erreicht Orwins Posten trocken genug, um noch ernst genommen zu werden.",
+      "text_en": "Ice-cold water rushes over the mossy stones along the bank. Slick algae, swirling twigs, and the roar of the weir make every step risky. Only those who read the current well and leap cleanly will reach Orwin's post composed enough to be taken seriously.",
+      "image": "sessions_app/s03_pics/n02.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Reißende Strömung & glitschiges Moos",
+        "threat_label_en": "Rushing Current & Slick Moss",
+        "round_penalty_de": "Ein zufälliger Spieler wirft 1 Handkarte ab (oder verliert 1 Leben, falls keine Handkarten mehr vorhanden sind).",
+        "round_penalty_en": "One random player discards 1 card from hand (or loses 1 HP if none remain).",
+        "stages": [
+          {
+            "skill": "movement",
+            "label_de": "Bewegung: Sicher über die nassen Steine setzen",
+            "label_en": "Movement: Leap safely across the wet stones",
+            "target_per_player": 6
+          },
+          {
+            "skill": "sense",
+            "label_de": "Spürsinn: Feste Trittflächen und Treibholz erkennen",
+            "label_en": "Sense: Spot solid footing and drifting timber",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S03_N02_WIN",
+          "label_de": "Trockenen Fußes bei Flussmeister Orwin eintreffen und Gehör finden",
+          "label_en": "Reach Rivermaster Orwin dry-footed and earn a hearing",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S03_N02_COST",
+          "label_de": "Fail Forward: Durchtränkt am Westufer anlanden (jeder verliert 1 Leben)",
+          "label_en": "Fail Forward: Scramble onto the west bank soaked (each loses 1 HP)",
+          "next": "N04"
+        }
+      ]
+    },
+    "N03": {
+      "type": "challenge",
+      "title_de": "Der blockierte Mühlgraben",
+      "title_en": "The Blocked Millrace",
+      "text_de": "Im schmalen Mühlgraben haben sich umgestürzte Äste, Harzklumpen und Schlamm verkeilt. Dahinter staut sich das Wasser immer höher. Ihr müsst die grobe Barriere schnell aufbrechen und dabei aufpassen, keine der gespannten Bastleinen am Ufer auszulösen.",
+      "text_en": "Fallen branches, lumps of resin, and mud have jammed inside the narrow millrace. Behind them the water rises higher by the minute. You must break open the crude barrier quickly without triggering the taut bast-fiber lines strung along the bank.",
+      "image": "sessions_app/s03_pics/n03.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Stauwasser & verkeiltes Astwerk",
+        "threat_label_en": "Rising Water & Jammed Timber",
+        "round_penalty_de": "Jeder Spieler erleidet 2 Schaden (Block hilft).",
+        "round_penalty_en": "All players take 2 damage (Block applies).",
+        "stages": [
+          {
+            "skill": "strength",
+            "label_de": "Stärke: Das verkeilte Holz zur Seite stemmen",
+            "label_en": "Strength: Heave the jammed timber aside",
+            "target_per_player": 6
+          },
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Gespannte Bastleinen sicher lösen",
+            "label_en": "Dexterity: Carefully undo the taut bast lines",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S03_N03_WIN",
+          "label_de": "Den Graben freiräumen und Hauptmann Grimbart beeindruckt treffen",
+          "label_en": "Clear the race and meet Captain Grimbart impressed",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S03_N03_COST",
+          "label_de": "Fail Forward: Unter Knirschen durchbrechen (jeder wirft 1 Handkarte ab)",
+          "label_en": "Fail Forward: Push through amid splintering wood (each discards 1 card)",
+          "next": "N04"
+        }
+      ]
+    },
+    "N04": {
+      "type": "story",
+      "title_de": "Zwei Lager, eine Lüge",
+      "title_en": "Two Camps, One Lie",
+      "text_de": "Während Orwin und Grimbart sich noch über die alte Steinbrücke hinweg anfunkeln, fällt euer Blick auf ein Detail unterhalb des zersplitterten Wehrs: Eine frisch gekerbte Balkenkante zeigt zwar die grobe Form einer Dornenkrone-Axt, doch darunter hängt ein nasses Bastseil — geknüpft mit dem unverwechselbaren Doppelknoten der Nebelkrallen.\n\nEin halber Fetzen dunklen Tuchs klemmt zwischen den Planken, beschriftet mit nur einem Zeichen: dem grauen Ring, das Siegel jenes Strippenziehers, den man in den Nebelmooren nur „Der Graue“ nennt.\n\nDie Wahrheit liegt in euren Pfoten. Wollt ihr die Beweise sofort auf der Brücke vor beiden Anführern ausbreiten — oder schleicht ihr unbemerkt zur alten Schleuse, um den Saboteur auf frischer Tat zu stellen?",
+      "text_en": "While Orwin and Grimbart still glare at each other across the old stone bridge, your eyes catch a detail beneath the splintered weir: a freshly notched beam bears the rough shape of a Thorncrown axe, yet tangled underneath hangs a wet bast rope — tied with the unmistakable double knot of the Mistclaws.\n\nA torn scrap of dark cloth is wedged between the planks, marked with a single sign: the grey ring, the seal of the schemer whispered about in the fog marshes as 'The Grey'.\n\nThe truth rests in your paws. Will you lay the proof immediately before both leaders on the bridge — or slip unseen to the old sluice to catch the saboteur in the act?",
+      "image": "sessions_app/s03_pics/n04.png",
+      "choices": [
+        {
+          "id": "S03_N04_A",
+          "label_de": "Die Beweise sofort auf der Brücke vor Orwin und Grimbart vorlegen",
+          "label_en": "Present the proof immediately to Orwin and Grimbart on the bridge",
+          "next": "N05"
+        },
+        {
+          "id": "S03_N04_B",
+          "label_de": "Heimlich zur alten Schleuse schleichen und den Saboteur stellen",
+          "label_en": "Slip quietly to the old sluice and confront the saboteur",
+          "next": "N06"
+        }
+      ]
+    },
+    "N05": {
+      "type": "challenge",
+      "title_de": "Das Urteil an der Brücke",
+      "title_en": "Judgment on the Bridge",
+      "text_de": "Auf der schmalen Steinbrücke herrscht schneidende Spannung. Orwin hält das Seil für einen Trick, Grimbart argwöhnt eine Falle der Bachläufer. Ihr müsst ruhig, klar und überzeugend sprechen — und jede kleine Lüge oder Angst in den Blicken der Wachen sofort erkennen.",
+      "text_en": "Tension cuts like a blade across the narrow stone bridge. Orwin takes the rope for a trick; Grimbart suspects a Streamrunner trap. You must speak calmly, clearly, and convincingly — while reading every flicker of fear or deceit among the guards.",
+      "image": "sessions_app/s03_pics/n05.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Wachsendes Misstrauen beider Fraktionen",
+        "threat_label_en": "Rising Distrust from Both Factions",
+        "round_penalty_de": "Jeder Spieler wirft 1 Handkarte ab.",
+        "round_penalty_en": "All players discard 1 card from hand.",
+        "stages": [
+          {
+            "skill": "charisma",
+            "label_de": "Charisma: Beide Anführer zum Zuhören bewegen",
+            "label_en": "Charisma: Persuade both leaders to listen",
+            "target_per_player": 6
+          },
+          {
+            "skill": "sense",
+            "label_de": "Spürsinn: Widersprüche in den Vorwürfen aufdecken",
+            "label_en": "Sense: Expose contradictions in their claims",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S03_N05_WIN",
+          "label_de": "Orwin und Grimbart senken die Waffen und vertrauen eurer Spur",
+          "label_en": "Orwin and Grimbart lower their weapons and trust your lead",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S03_N05_COST",
+          "label_de": "Fail Forward: Brüchige Waffenruhe erkämpft (jeder verliert 1 Leben)",
+          "label_en": "Fail Forward: A fragile truce is won (each loses 1 HP)",
+          "next": "N07"
+        }
+      ]
+    },
+    "N06": {
+      "type": "challenge",
+      "title_de": "Schatten an der Schleuse",
+      "title_en": "Shadows at the Sluice",
+      "text_de": "Im dichten Uferschilf bei der alten Schleuse huscht eine geduckte Gestalt mit grauem Umhang zwischen den Pfählen umher. Sie schneidet an den letzten Halteleinen! Wenn ihr lautlos heranpirscht und geschickt zupackt, könnt ihr sie aufhalten, bevor die Schleuse nachgibt.",
+      "text_en": "In the dense reeds beside the old sluice, a hunched figure in a grey cloak darts between the pilings, sawing at the last tether lines! If you close in silently and strike with precision, you can stop them before the sluice gives way.",
+      "image": "sessions_app/s03_pics/n06.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Flinke Nebelkrallen-Saboteure im Schilf",
+        "threat_label_en": "Swift Mistclaw Saboteurs in the Reeds",
+        "round_penalty_de": "Ein zufälliger Spieler erleidet 2 Schaden (Block hilft).",
+        "round_penalty_en": "One random player takes 2 damage (Block applies).",
+        "stages": [
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Lautlos durch das Uferschilf pirschen",
+            "label_en": "Dexterity: Creep silently through the shore reeds",
+            "target_per_player": 6
+          },
+          {
+            "skill": "finesse",
+            "label_de": "Finesse: Die Halteleinen vor dem Schnitt abfangen",
+            "label_en": "Finesse: Intercept the tethers before they snap",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S03_N06_WIN",
+          "label_de": "Den Saboteur enttarnen und einen versiegelten Zettel abnehmen",
+          "label_en": "Unmask the saboteur and seize a sealed note",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S03_N06_COST",
+          "label_de": "Fail Forward: Die Gestalt entkommt, lässt aber ihr Werkzeug fallen (jeder 1 Schaden)",
+          "label_en": "Fail Forward: The figure flees, dropping their tools (each takes 1 damage)",
+          "next": "N07"
+        }
+      ]
+    },
+    "N07": {
+      "type": "story",
+      "title_de": "Die Flutwelle",
+      "title_en": "The Surge",
+      "text_de": "Ein trockenes Krachen hallt über den Spiegelteich! Die mittlere Stütze der Hauptschleuse gibt nach, und mit einem Mal ergießt sich schäumendes Wasser in Richtung der Uferlager. Im selben Moment pfeift ein schriller Vogelruf durch das Schilf — die Nebelkrallen-Saboteure ziehen sich mit den letzten Befehlen des Grauen zurück.\n\nEuch bleibt nur Zeit für einen mutigen Entschluss: Stemmt ihr euch gemeinsam gegen die brechende Schleuse, um beide Lager vor der Flut zu retten — oder jagt ihr die fliehenden Saboteure durch das Schilf, um den Beweis gegen den Grauen endgültig zu sichern?",
+      "text_en": "A dry crack echoes across Mirrorpond! The central support of the main sluice buckles, sending foaming water surging toward both riverbank camps. At the very same instant, a shrill bird-call pierces the reeds — the Mistclaw saboteurs are pulling back with The Grey's final orders.\n\nThere is time for only one bold choice: brace yourselves together against the breaking sluice to save both camps from the flood — or pursue the fleeing saboteurs through the reeds to secure the proof against The Grey once and for all?",
+      "image": "sessions_app/s03_pics/n07.png",
+      "choices": [
+        {
+          "id": "S03_N07_A",
+          "label_de": "Die Hauptschleuse gemeinsam abstützen und beide Lager retten",
+          "label_en": "Brace the main sluice together and save both camps",
+          "next": "N08"
+        },
+        {
+          "id": "S03_N07_B",
+          "label_de": "Die Saboteure durch das Schilf jagen und den Geheimbefehl sichern",
+          "label_en": "Chase the saboteurs through the reeds and seize the secret order",
+          "next": "N09"
+        }
+      ]
+    },
+    "N08": {
+      "type": "challenge",
+      "title_de": "Das brechende Wehr",
+      "title_en": "The Breaking Weir",
+      "text_de": "Eichenbalken knirschen unter der Wucht des Wassers. Mit Keilen aus Hartholz, Bastseilen und geballter Kraft stemmt ihr euch gegen die Strömung, während Orwins und Grimbarts Wachen euch verblüfft zur Hilfe eilen. Haltet durch, bis der neue Querbalken sitzt!",
+      "text_en": "Oak beams groan under the force of the water. With hardwood wedges, bast ropes, and raw strength you brace against the current as Orwin's and Grimbart's guards rush in astonished to help. Hold firm until the new crossbeam locks in place!",
+      "image": "sessions_app/s03_pics/n08.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Tobende Flutwelle & brechende Balken",
+        "threat_label_en": "Raging Surge & Splintering Beams",
+        "round_penalty_de": "Jeder Spieler erleidet 3 Schaden (Block hilft).",
+        "round_penalty_en": "All players take 3 damage (Block applies).",
+        "stages": [
+          {
+            "skill": "strength",
+            "label_de": "Stärke: Den schweren Querbalken in Position stemmen",
+            "label_en": "Strength: Heave the heavy crossbeam into place",
+            "target_per_player": 7
+          },
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Keile und Bastseile im reißenden Wasser sichern",
+            "label_en": "Dexterity: Secure wedges and bast ropes in the rush",
+            "target_per_player": 6
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S03_N08_WIN",
+          "label_de": "Das Wehr hält — beide Fraktionen jubeln der Waldwache zu",
+          "label_en": "The weir holds — both factions cheer the Forest Watch",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S03_N08_COST",
+          "label_de": "Fail Forward: Der Damm hält knapp, doch das Ufer wird überspült",
+          "label_en": "Fail Forward: The dam barely holds, though the bank is flooded",
+          "next": "E02"
+        }
+      ]
+    },
+    "N09": {
+      "type": "challenge",
+      "title_de": "Jagd durch das Schilf",
+      "title_en": "Chase Through the Reeds",
+      "text_de": "Die Saboteure kennen jeden schmalen Steg im Schilfgürtel. Über schwankende Wurzeln, durch dichtes Dickicht und über kleine Wasserläufe geht die Hetzjagd. Nur wer Tempo und List verbindet, entreißt dem letzten Boten den versiegelten Befehl des Grauen.",
+      "text_en": "The saboteurs know every narrow plank in the reed belt. The chase tears across swaying roots, dense thickets, and shallow channels. Only speed paired with cunning can wrest The Grey's sealed order from the last courier.",
+      "image": "sessions_app/s03_pics/n09.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Schlammiges Schilfdickicht & falsche Fährten",
+        "threat_label_en": "Muddy Reed Thickets & False Trails",
+        "round_penalty_de": "Jeder Spieler wirft 2 Handkarten ab (oder verliert 1 Leben pro fehlender Karte).",
+        "round_penalty_en": "All players discard 2 cards from hand (or lose 1 HP per missing card).",
+        "stages": [
+          {
+            "skill": "movement",
+            "label_de": "Bewegung: Durch das dichte Schilf den Abstand verkürzen",
+            "label_en": "Movement: Close the gap through the dense reeds",
+            "target_per_player": 7
+          },
+          {
+            "skill": "finesse",
+            "label_de": "Finesse: Den Boten abdrängen und die Botschaft sichern",
+            "label_en": "Finesse: Corner the courier and seize the message",
+            "target_per_player": 6
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S03_N09_WIN",
+          "label_de": "Den Befehl des Grauen unversehrt sichern und den Krieg abwenden",
+          "label_en": "Seize The Grey's order intact and avert the war",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S03_N09_COST",
+          "label_de": "Fail Forward: Der Bote entkommt, doch ihr reißt das Siegel an euch",
+          "label_en": "Fail Forward: The courier escapes, but you tear away the seal",
+          "next": "E02"
+        }
+      ]
+    },
+    "E01": {
+      "type": "ending",
+      "title_de": "Ruhiges Wasser",
+      "title_en": "Calm Waters",
+      "text_de": "Am späten Nachmittag glättet sich der Spiegelteich wieder. Flussmeister Orwin und Hauptmann Grimbart legen zum ersten Mal seit Jahren ihre Waffen nebeneinander auf die alte Steinbrücke. Niemand spricht mehr von Verrat zwischen Bachläufern und Dornenschilden — stattdessen nennen beide Lager einen neuen gemeinsamen Gegner: „Der Graue“ und die Nebelkrallen.\n\nDie Waldwache hat an diesem Tag bewiesen, dass sie nicht bloß gutmütige Träumer sind, sondern verlässliche Vermittler mit Mut und scharfem Verstand. Aus den fernen Bergen jedoch trägt der Wind ein leises Gerücht: Fürst Varek von der Dornenkrone will die Unruhe nutzen, um „Schutzabgaben“ an den Farnwiesen einzutreiben.",
+      "text_en": "By late afternoon Mirrorpond grows smooth once more. For the first time in years, Rivermaster Orwin and Captain Grimbart lay their weapons side by side on the old stone bridge. No one speaks of betrayal between Streamrunners and Thornshields anymore — instead both camps name a common foe: 'The Grey' and the Mistclaws.\n\nToday the Forest Watch proved they are no mere naive dreamers, but steadfast mediators with courage and sharp wits. Yet from the distant hills the wind carries a quiet rumor: Lord Varek of the Thorncrown means to use the unrest to raise 'protection levies' on the Fern Meadows.",
+      "image": "sessions_app/s03_pics/e01.png",
+      "choices": [
+        {
+          "id": "S03_E01_END",
+          "label_de": "Session abschließen (Akt I beendet — Belohnungskarten verteilen)",
+          "label_en": "Finish Session (Act I complete — distribute reward cards)",
+          "next": null
+        }
+      ]
+    },
+    "E02": {
+      "type": "ending",
+      "title_de": "Trübe Strömung",
+      "title_en": "Murky Current",
+      "text_de": "Der offene Krieg am Spiegelteich ist knapp abgewendet — doch der Preis war hoch. Schlammiges Wasser bedeckt Teile der Uferlager, und zwischen Orwins Bachläufern und Grimbarts Dornenschilden schwelt noch immer ein kühles Misstrauen.\n\nImmerhin haltet ihr nun das graue Ring-Siegel in den Pfoten und kennt den Namen hinter den Provokationen: „Der Graue“. Die Waldwache hat ihre erste große Bewährungsprobe überstanden — und im Schatten der nahenden Farnwiesen-Krise wird jeder Hinweis kostbar sein.",
+      "text_en": "Open war at Mirrorpond has been narrowly averted — yet the cost was steep. Muddy water coats parts of both camps, and a cool distrust still lingers between Orwin's Streamrunners and Grimbart's Thornshields.\n\nEven so, you now hold the grey ring seal in your paws and know the name behind the provocations: 'The Grey'. The Forest Watch has survived its first great trial — and in the shadow of the approaching Fern Meadows crisis, every clue will prove precious.",
+      "image": "sessions_app/s03_pics/e02.png",
+      "choices": [
+        {
+          "id": "S03_E02_END",
+          "label_de": "Session abschließen (Fail-Forward — Belohnungskarten verteilen)",
+          "label_en": "Finish Session (Fail Forward — distribute reward cards)",
+          "next": null
+        }
+      ]
+    }
+  }
+}

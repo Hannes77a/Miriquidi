@@ -1,0 +1,372 @@
+{
+  "session_id": "S04",
+  "title_de": "Die Wächter des Miriquidi",
+  "title_en": "The Guardians of the Miriquidi",
+  "subtitle_de": "Session 4: Der Preis der Abgaben",
+  "subtitle_en": "Session 4: The Price of Tribute",
+  "start_node": "N01",
+  "nodes": {
+    "N01": {
+      "type": "story",
+      "title_de": "Zoll auf den Farnwiesen",
+      "title_en": "Toll on the Fern Meadows",
+      "text_de": "Nach dem Beinahe-Krieg am Spiegelteich liegt eine unruhige Stille über dem Wald. Auf den Farnwiesen reihen sich beladene Heu- und Kornkarren aneinander. Zwei Abgesandte der Dornenkrone in dunklen Mänteln verlangen im Namen von Fürst Varek eine doppelte ‚Schutzabgabe‘ — angeblich zur Sicherung des Alten Grenzwegs.\n\nDie junge Diplomatin Lysa vom Eichenbund flüstert euch hastig zu, dass Hochältester Aldric einen offenen Streit fürchtet. Doch die Bauern der Farnwiesen stehen kurz vor dem Ruin.\n\nIhr könnt entweder unauffällig das Zeltlager der Steuereintreiber auskundschaften und das versiegelte Abgabenbuch prüfen oder euch offen vor die Heuwagen-Barrikade stellen und eine sofortige Zählung erzwingen.",
+      "text_en": "After the near-war at Mirrorpond, an uneasy stillness hangs over the forest. On the Fern Meadows, laden hay and grain carts stand lined up. Two envoys of the Thorn Crown in dark cloaks demand a double 'protection tribute' in Lord Varek's name — supposedly to guard the Old Border Road.\n\nYoung diplomat Lysa of the Oak Pact whispers urgently that High Elder Aldric fears an open clash. Yet the farmers of the Fern Meadows are on the brink of ruin.\n\nYou can either scout the tax collectors' camp discreetly to inspect the sealed tribute ledger, or step openly before the hay-wagon barricade and demand an immediate reckoning.",
+      "image": "sessions_app/s04_pics/n01.png",
+      "choices": [
+        {
+          "id": "S04_N01_A",
+          "label_de": "Heimlich ins Zeltlager schleichen und das Abgabenbuch prüfen",
+          "label_en": "Slip into the camp and inspect the tribute ledger",
+          "next": "N02"
+        },
+        {
+          "id": "S04_N01_B",
+          "label_de": "Offen vor der Heuwagen-Barrikade eine Zählung einfordern",
+          "label_en": "Confront the collectors openly at the hay-wagon barricade",
+          "next": "N03"
+        }
+      ]
+    },
+    "N02": {
+      "type": "challenge",
+      "title_de": "Das versiegelte Abgabenbuch",
+      "title_en": "The Sealed Tribute Ledger",
+      "text_de": "Unter dem Schatten alter Farnwedel kriecht ihr bis zum Schreibpult im Vorzelt. Wachposten ziehen in knappen Abständen vorbei. Ihr müsst die Wachsiegel lesen, ohne sie zu brechen, und die doppelte Buchführung erkennen, bevor jemand mit der Laterne zurückkehrt.",
+      "text_en": "Beneath the shadow of tall fern fronds, you creep up to the writing desk inside the awning. Sentries pass at tight intervals. You must read the wax-sealed entries without breaking the clasp and spot the double bookkeeping before anyone returns with a lantern.",
+      "image": "sessions_app/s04_pics/n02.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Wachlaternen & empfindliches Wachssiegel",
+        "threat_label_en": "Sentry Lanterns & Fragile Wax Seal",
+        "round_penalty_de": "Ein zufälliger Spieler wirft 1 Handkarte ab (oder verliert 1 Leben, falls keine Handkarten mehr vorhanden sind).",
+        "round_penalty_en": "One random player discards 1 card from hand (or loses 1 HP if none remain).",
+        "stages": [
+          {
+            "skill": "sense",
+            "label_de": "Spürsinn: Abweichungen und fehlende Posten erkennen",
+            "label_en": "Sense: Spot discrepancies and missing entries",
+            "target_per_player": 6
+          },
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Das Buch lautlos öffnen und wieder verschnüren",
+            "label_en": "Dexterity: Open and retie the ledger silently",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S04_N02_WIN",
+          "label_de": "Eine geheime Nebenliste mit dem Kürzel des Grauen abschreiben",
+          "label_en": "Copy a hidden side-list bearing the Grey's mark",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S04_N02_COST",
+          "label_de": "Fail Forward: Im letzten Moment fliehen (jeder verliert 1 Leben)",
+          "label_en": "Fail Forward: Slip out at the last second (each loses 1 HP)",
+          "next": "N04"
+        }
+      ]
+    },
+    "N03": {
+      "type": "challenge",
+      "title_de": "Die Heuwagen-Barrikade",
+      "title_en": "The Hay-Wagon Barricade",
+      "text_de": "Die Bauern haben ihre Karren quer über den Feldweg geschoben. Der Unteroffizier der Dornenkrone greift genervt nach seinem Stab. Ihr müsst gleichzeitig die Menge beruhigen und den drohenden Zusammenstoß mit den gepanzerten Wachen abfangen.",
+      "text_en": "The farmers have shoved their carts sideways across the lane. The Thorn Crown officer reaches irritably for his stave. You must calm the crowd while holding back the looming clash with the armored guards.",
+      "image": "sessions_app/s04_pics/n03.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Wütende Bauern & nervöse Dornenkronen-Wachen",
+        "threat_label_en": "Angry Farmers & Nervous Thorn Crown Guards",
+        "round_penalty_de": "Jeder Spieler erleidet 2 Schaden (Block hilft).",
+        "round_penalty_en": "All players take 2 damage (Block applies).",
+        "stages": [
+          {
+            "skill": "charisma",
+            "label_de": "Charisma: Laut und ruhig eine öffentliche Prüfung verlangen",
+            "label_en": "Charisma: Firmly and calmly demand an open count",
+            "target_per_player": 6
+          },
+          {
+            "skill": "strength",
+            "label_de": "Stärke: Die schweren Deichseln gegen den Druck halten",
+            "label_en": "Strength: Brace the heavy wagon shafts against the push",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S04_N03_WIN",
+          "label_de": "Der Unteroffizier weicht zurück und verschiebt die Abfahrt",
+          "label_en": "The officer backs down and delays the departure",
+          "next": "N04",
+          "requires_success": true
+        },
+        {
+          "id": "S04_N03_COST",
+          "label_de": "Fail Forward: Kurzes Handgemenge (jeder wirft 1 Handkarte ab)",
+          "label_en": "Fail Forward: Brief scuffle breaks out (each discards 1 card)",
+          "next": "N04"
+        }
+      ]
+    },
+    "N04": {
+      "type": "story",
+      "title_de": "Die Überläuferin im Farn",
+      "title_en": "The Defector in the Ferns",
+      "text_de": "In der Dämmerung hinter dem Vorratsspeicher raschelt der hohe Farn. Eine junge Wölfin in zerschlissenem Dornenkronen-Umhang tritt hervor — Nessa. Ihre Pfoten sind voller Schlamm, ihr Blick wachsam.\n\nSie flüstert: „Die Hälfte dieser Abgaben geht gar nicht an Fürst Varek. Hauptmann Krag leitet Eisen und Korn heimlich an Boten des Grauen weiter.“ Krags Späher sind ihr bereits auf den Fersen.\n\nIhr müsst Nessa schnell in Sicherheit bringen: entweder in der alten Hohleiche verstecken und die Späher in die Irre führen oder über Meisterin Brunnas Steinbruch-Wagen einen sicheren Ausweg aushandeln.",
+      "text_en": "At dusk behind the storehouse, the tall ferns rustle. A young she-wolf in a frayed Thorn Crown cloak steps out — Nessa. Her paws are caked with mud, her eyes sharp and wary.\n\nShe whispers: 'Half of these tributes never reach Lord Varek. Captain Krag quietly diverts iron and grain to couriers of the Grey.' Krag's trackers are already on her trail.\n\nYou must get Nessa to safety quickly: either hide her inside the old hollow oak and throw off the trackers, or negotiate discreet passage on Master Brunna's quarry wagon.",
+      "image": "sessions_app/s04_pics/n04.png",
+      "choices": [
+        {
+          "id": "S04_N04_A",
+          "label_de": "Nessa in der Hohleiche verstecken und die Späher ablenken",
+          "label_en": "Hide Nessa in the hollow oak and mislead the trackers",
+          "next": "N05"
+        },
+        {
+          "id": "S04_N04_B",
+          "label_de": "Bei Meisterin Brunna um eine sichere Mitfahrt verhandeln",
+          "label_en": "Negotiate safe passage with Master Brunna",
+          "next": "N06"
+        }
+      ]
+    },
+    "N05": {
+      "type": "challenge",
+      "title_de": "Fährten im Abendtau",
+      "title_en": "Tracks in the Evening Dew",
+      "text_de": "Kalter Abendtau legt sich über das Gras. Ihr verwischt Nessas Spuren mit trockenem Laub und zieht eine falsche Fährte in Richtung Bachufer. In der Ferne bellen bereits die Wachhunde der Dornenkrone.",
+      "text_en": "Cold evening dew settles over the grass. You brush away Nessa's prints with dry leaves and lay a false trail toward the stream bank. In the distance, the Thorn Crown hounds are already barking.",
+      "image": "sessions_app/s04_pics/n05.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Spürhunde & schwindendes Tageslicht",
+        "threat_label_en": "Tracker Hounds & Fading Daylight",
+        "round_penalty_de": "Ein zufälliger Spieler wirft 1 Handkarte ab (oder verliert 1 Leben, falls keine Handkarten mehr vorhanden sind).",
+        "round_penalty_en": "One random player discards 1 card from hand (or loses 1 HP if none remain).",
+        "stages": [
+          {
+            "skill": "finesse",
+            "label_de": "Finesse: Eine überzeugende falsche Spur legen",
+            "label_en": "Finesse: Lay a convincing false trail",
+            "target_per_player": 6
+          },
+          {
+            "skill": "movement",
+            "label_de": "Bewegung: Lautlos zur Hohleiche zurückhuschen",
+            "label_en": "Movement: Slip silently back to the hollow oak",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S04_N05_WIN",
+          "label_de": "Die Späher rennen zum Bachufer und verlieren die Fährte",
+          "label_en": "The trackers rush to the stream and lose the scent",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S04_N05_COST",
+          "label_de": "Fail Forward: Eine Wache streift euer Versteck (jeder verliert 1 Leben)",
+          "label_en": "Fail Forward: A sentry grazes your hiding spot (each loses 1 HP)",
+          "next": "N07"
+        }
+      ]
+    },
+    "N06": {
+      "type": "challenge",
+      "title_de": "Der Steinbruch-Kontrakt",
+      "title_en": "The Quarry Contract",
+      "text_de": "Meisterin Brunna von der Bruchstein-Gilde misstraut jedem, der Ärger mit der Dornenkrone bringt. Zwischen Eisenbeschlägen, Kalksäcken und alten Verträgen müsst ihr sie davon überzeugen, dass Nessa die einzige Zeugin gegen den Grauen ist.",
+      "text_en": "Master Brunna of the Quarry Guild distrusts anyone bringing trouble with the Thorn Crown. Amid iron fittings, lime sacks, and old contracts, you must convince her that Nessa is the only witness against the Grey.",
+      "image": "sessions_app/s04_pics/n06.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Misstrauen & drohender Vertragsbruch",
+        "threat_label_en": "Distrust & Looming Contract Breach",
+        "round_penalty_de": "Jeder Spieler erleidet 2 Schaden (Block hilft).",
+        "round_penalty_en": "All players take 2 damage (Block applies).",
+        "stages": [
+          {
+            "skill": "charisma",
+            "label_de": "Charisma: Brunnas Gewissen und Ehre ansprechen",
+            "label_en": "Charisma: Appeal to Brunna's conscience and honor",
+            "target_per_player": 6
+          },
+          {
+            "skill": "sense",
+            "label_de": "Spürsinn: Den manipulierten Frachtbrief entlarven",
+            "label_en": "Sense: Spot the altered waybill",
+            "target_per_player": 5
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S04_N06_WIN",
+          "label_de": "Brunna gewährt einen versteckten Platz unter den Kalksäcken",
+          "label_en": "Brunna grants a hidden space beneath the lime sacks",
+          "next": "N07",
+          "requires_success": true
+        },
+        {
+          "id": "S04_N06_COST",
+          "label_de": "Fail Forward: Sie gibt nur eine knappe Warnung (jeder wirft 1 Handkarte ab)",
+          "label_en": "Fail Forward: She gives only a terse warning (each discards 1 card)",
+          "next": "N07"
+        }
+      ]
+    },
+    "N07": {
+      "type": "story",
+      "title_de": "Fackeln am Grenzpfad",
+      "title_en": "Torches on the Border Path",
+      "text_de": "Vor dem Morgengrauen flackern Fackeln am Alten Grenzweg. Krags Haupttrupp ist eingetroffen! Gleichzeitig rollt der geheime Beiwagen mit den abgezweigten ‚Schutzabgaben‘ langsam aus dem Lager — nur schwach bewacht, aber fast außer Reichweite.\n\nEuch bleibt nur eine Entscheidung für das Morgengrauen: Bringt ihr Nessa über den Nebelgrat in Sicherheit — oder fangt ihr den falschen Abgabenwagen ab, um den Beweis schwarz auf weiß zu sichern?",
+      "text_en": "Before dawn, torches flicker along the Old Border Road. Krag's main patrol has arrived! At the same time, the secret side-cart carrying the diverted 'protection tribute' rolls slowly out of camp — lightly guarded, yet nearly out of reach.\n\nYou have only one choice before sunrise: escort Nessa over the Mist Ridge to safety — or intercept the false tribute cart to seize hard proof.",
+      "image": "sessions_app/s04_pics/n07.png",
+      "choices": [
+        {
+          "id": "S04_N07_A",
+          "label_de": "Nessa über den Nebelgrat zu Lysa und Aldric bringen",
+          "label_en": "Escort Nessa over the Mist Ridge to Lysa and Aldric",
+          "next": "N08"
+        },
+        {
+          "id": "S04_N07_B",
+          "label_de": "Den falschen Abgabenwagen im Morgennebel abfangen",
+          "label_en": "Intercept the false tribute cart in the morning fog",
+          "next": "N09"
+        }
+      ]
+    },
+    "N08": {
+      "type": "challenge",
+      "title_de": "Flucht über den Nebelgrat",
+      "title_en": "Escape Over the Mist Ridge",
+      "text_de": "Steile Wurzelstufen, dichter Frühnebel und Pfeifsignale hinter euch: Ihr müsst Nessa unversehrt über den schmalen Grat führen, während Krags Späher den Hang hinaufdrängen.",
+      "text_en": "Steep root-steps, thick dawn fog, and whistle signals behind you: you must guide Nessa safely over the narrow ridge while Krag's scouts press up the slope.",
+      "image": "sessions_app/s04_pics/n08.png",
+      "challenge": {
+        "mode": "parallel",
+        "threat_label_de": "Krag's Verfolger & steiler Nebelgrat",
+        "threat_label_en": "Krag's Pursuers & Steep Mist Ridge",
+        "round_penalty_de": "Jeder Spieler erleidet 3 Schaden (Block hilft).",
+        "round_penalty_en": "All players take 3 damage (Block applies).",
+        "stages": [
+          {
+            "skill": "movement",
+            "label_de": "Bewegung: Schnell über die rutschigen Wurzeln steigen",
+            "label_en": "Movement: Climb swiftly across the slick roots",
+            "target_per_player": 7
+          },
+          {
+            "skill": "strength",
+            "label_de": "Stärke: Verfolger an der Engstelle zurückhalten",
+            "label_en": "Strength: Hold back pursuers at the narrow pass",
+            "target_per_player": 7
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S04_N08_WIN",
+          "label_de": "Nessa erreicht sicher den Eichenbund und sagt offen aus",
+          "label_en": "Nessa reaches the Oak Pact safely and testifies openly",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S04_N08_COST",
+          "label_de": "Fail Forward: Schwer erschöpft entkommen, Spuren bleiben zurück",
+          "label_en": "Fail Forward: Escape exhausted, leaving a trail behind",
+          "next": "E02"
+        }
+      ]
+    },
+    "N09": {
+      "type": "challenge",
+      "title_de": "Der falsche Abgabenwagen",
+      "title_en": "The False Tribute Cart",
+      "text_de": "Im dichten Nebel knarrt die Achse des Beiwagens. Ihr müsst unbemerkt aufspringen, die mit dem grauen Ring markierte Eisenkiste öffnen und verschwinden, bevor die Begleitwachen den Hinterhalt bemerken.",
+      "text_en": "In the thick fog, the axle of the side-cart creaks. You must leap aboard unseen, pry open the iron crate stamped with the grey ring, and vanish before the escort realizes you were there.",
+      "image": "sessions_app/s04_pics/n09.png",
+      "challenge": {
+        "mode": "sequence",
+        "threat_label_de": "Begleitwachen & schwankender Karren",
+        "threat_label_en": "Escort Guards & Swaying Cart",
+        "round_penalty_de": "Ein zufälliger Spieler wirft 2 Handkarten ab (oder verliert 2 Leben, falls keine Handkarten mehr vorhanden sind).",
+        "round_penalty_en": "One random player discards 2 cards from hand (or loses 2 HP if none remain).",
+        "stages": [
+          {
+            "skill": "finesse",
+            "label_de": "Finesse: Im Schutz des Nebels lautlos aufspringen",
+            "label_en": "Finesse: Leap aboard silently under cover of fog",
+            "target_per_player": 7
+          },
+          {
+            "skill": "dexterity",
+            "label_de": "Geschick: Das Kisten-Schloss aufbrechen und den Frachtbrief sichern",
+            "label_en": "Dexterity: Pry the crate lock and grab the waybill",
+            "target_per_player": 6
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "id": "S04_N09_WIN",
+          "label_de": "Der Beweis mit dem Siegel des Grauen ist unversehrt gesichert",
+          "label_en": "The proof bearing the Grey's seal is secured intact",
+          "next": "E01",
+          "requires_success": true
+        },
+        {
+          "id": "S04_N09_COST",
+          "label_de": "Fail Forward: Nur ein abgerissenes Stück Frachtbrief bleibt in eurer Pfote",
+          "label_en": "Fail Forward: Only a torn corner of the waybill remains in your paw",
+          "next": "E02"
+        }
+      ]
+    },
+    "E01": {
+      "type": "ending",
+      "title_de": "Stimmen im Nebel",
+      "title_en": "Voices in the Mist",
+      "text_de": "Als die Morgensonne die Farnwiesen erreicht, halten Lysa und die Bauern der Wiese den Atem an. Durch euren Mut liegt nun endlich Beweis vor, dass Fürst Vareks harte Abgaben von Hauptmann Krag und dem Grauen missbraucht werden.\n\nDie junge Waldwache wird im Wald nicht länger belächelt. Hochältester Aldric willigt ein, Vertreter aller Fraktionen geheim anzuhören — doch Nessa warnt: „Die Nebelkrallen wissen jetzt, dass ihr sie sucht.“\n\nVerteilt die Belohnungskarten aus rewards_s04.md und macht euch bereit für den nächsten Schritt tief im Nebel.",
+      "text_en": "As morning sunlight warms the Fern Meadows, Lysa and the farmers catch their breath. Thanks to your courage, there is now solid proof that Lord Varek's harsh tributes are being twisted by Captain Krag and the Grey.\n\nThe young Forest Watch is no longer brushed aside. High Elder Aldric agrees to hear envoys from every faction in secret — yet Nessa warns: 'The Mistclaws now know you are looking for them.'\n\nDistribute the reward cards from rewards_s04.md and prepare for your next step deep into the mist.",
+      "image": "sessions_app/s04_pics/e01.png",
+      "choices": [
+        {
+          "id": "S04_E01_END",
+          "label_de": "Session abschließen (Stimmen im Nebel)",
+          "label_en": "Complete Session (Voices in the Mist)",
+          "next": null
+        }
+      ]
+    },
+    "E02": {
+      "type": "ending",
+      "title_de": "Der Preis des Schweigens",
+      "title_en": "The Price of Silence",
+      "text_de": "Die Karren der Dornenkrone rollen im Morgengrauen weiter, und die Bauern der Farnwiesen schauen ihnen mit müden, ernsten Augen nach. Krags Druck hat gewirkt — vorerst.\n\nDoch ihr habt etwas gerettet, das kein Zoll erkaufen kann: Nessas Warnung über die geheimen Lieferungen an den Grauen lebt weiter, und Lysa hält euch im Eichenbund den Rücken frei. In der Stille nach der Nacht wisst ihr, dass der eigentliche Sturm erst beginnt.\n\nVerteilt die Belohnungskarten aus rewards_s04.md und bereitet euch auf die nächste Prüfung vor.",
+      "text_en": "The Thorn Crown carts roll onward at dawn, and the farmers of the Fern Meadows watch them go with tired, sober eyes. Krag's pressure worked — for now.\n\nYet you saved something no toll can buy: Nessa's warning about the secret shipments to the Grey lives on, and Lysa stands behind you inside the Oak Pact. In the quiet after the night, you know the true storm is only beginning.\n\nDistribute the reward cards from rewards_s04.md and prepare for the next trial.",
+      "image": "sessions_app/s04_pics/e02.png",
+      "choices": [
+        {
+          "id": "S04_E02_END",
+          "label_de": "Session abschließen (Der Preis des Schweigens)",
+          "label_en": "Complete Session (The Price of Silence)",
+          "next": null
+        }
+      ]
+    }
+  }
+}
